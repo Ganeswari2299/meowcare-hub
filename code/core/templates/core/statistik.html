@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistik MeowCare Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(
+                135deg,
+                #0b1730 0%,
+                #101B35 55%,
+                #243B60 100%
+        );
+            color: #efefef;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(
+                135deg,
+                rgba(36, 59, 96, 0.95),
+                rgba(16, 27, 53, 0.98)
+        );
+            color: white;
+            padding: 42px 25px;
+            text-align: left;
+            border-bottom: 1px solid rgba(245, 164, 93, 0.2);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+        header h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: #e58a4b;
+        }
+        header p {
+            margin: 0;
+            color: #b8c7dc;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+        main {
+            max-width: 1180px;
+            margin: 45px auto;
+            padding: 0 28px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: linear-gradient(
+                145deg,
+                rgba(36, 59, 96, 0.85),
+                rgba(16, 27, 53, 0.95)
+        );
+            border-radius: 20px;
+            border: 1px solid rgba(245, 164, 93, 0.18);
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(245, 164, 93, 0.5);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+        }
+        .card h2 {
+            margin: 10px 0 8px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #F5A45D;
+            letter-spacing: -1px;
+        }
+        .card p {
+            color: #b8c7dc;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .chart {
+            background: linear-gradient(
+                145deg,
+                rgba(36, 59, 96, 0.85),
+                rgba(16, 27, 53, 0.96)
+        );
+            margin: 40px auto 0;
+            border-radius: 22px;
+            border: 1px solid rgba(245, 164, 93, 0.18);
+            padding: 30px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+        }
+        .chart-title {
+            text-align: center;
+            color: #F5A45D;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0 0 25px;
+        }
+        canvas {
+            width: 100%;
+            height: 350px;
+        }
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #8296b3;
+            font-size: 12px;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            margin-top: 45px;
+        }
+        @media (max-width: 768px) {
+    header {
+        padding: 32px 18px;
+    }
+
+    main {
+        padding: 0 16px;
+        margin: 30px auto;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .card {
+        padding: 22px 14px;
+    }
+
+    .card h2 {
+        font-size: 2rem;
+    }
+
+    .chart {
+        padding: 20px 14px;
+    }
+
+    .chart-title {
+        font-size: 17px;
+    }
+
+    canvas {
+        height: 280px;
+    }
+}
+
+@media (max-width: 420px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* POPUP MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(3, 10, 25, 0.8);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: linear-gradient(
+        145deg,
+        #243B60,
+        #101B35
+    );
+    border: 1px solid rgba(245, 164, 93, 0.3);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    animation: popupFade 0.25s ease;
+}
+
+.modal-content h2 {
+    color: #F5A45D;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 0 35px 22px 0;
+}
+
+.close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    color: #b8c7dc;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close:hover {
+    color: #F5A45D;
+    transform: scale(1.15);
+}
+
+.modal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 164, 93, 0.13);
+    border-radius: 13px;
+    padding: 15px 17px;
+}
+
+.detail-item strong {
+    display: block;
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.detail-item span {
+    color: #b8c7dc;
+    font-size: 12px;
+}
+
+.detail-item p {
+    color: #e0e8f2;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+@keyframes popupFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 24px 18px;
+    }
+}
+
+.back-dashboard {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 18px;
+            padding: 11px 20px;
+            background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+            border-radius: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.25s ease;
+        }
+
+        .back-dashboard:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
+            filter: brightness(1.1);
+        }
+
+        .back-dashboard:active {
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+    <div>
+        <h1>🐾 Statistik MeowCare Hub</h1>
+        <p>Ringkasan aktivitas member dan modul perawatan hewan</p>
+
+        <a href="/" class="back-dashboard">
+            Kembali ke Dashboard
+        </a>
+    </div>
+</header>
+
+    <main>
+    
+<section class="cards">
+    <div class="card" onclick="openDetail('usersModal')">
+        <h2>{{ total_users }}</h2>
+        <p>Total Member</p>
+        <small>Klik untuk melihat detail</small>
+    </div>
+
+    <div class="card" onclick="openDetail('coursesModal')">
+        <h2>{{ total_courses }}</h2>
+        <p>Kursus</p>
+        <small>Klik untuk melihat detail</small>
+    </div>
+
+    <div class="card" onclick="openDetail('materialsModal')">
+        <h2>{{ total_materials }}</h2>
+        <p>Modul & Tips</p>
+        <small>Klik untuk melihat detail</small>
+    </div>
+
+    <div class="card" onclick="openDetail('commentsModal')">
+        <h2>{{ total_comments }}</h2>
+        <p>Diskusi & Komentar</p>
+        <small>Klik untuk melihat detail</small>
+    </div>
+</section>
+</main>
+
+        <section class="chart">
+            <h3 class="chart-title">Aktivitas Diskusi & Komentar Bulanan</h3>
+            <canvas id="chartcanvas"></canvas>
+        </section>
+    </main>
+
+    
+<!-- POPUP DETAIL TOTAL MEMBER -->
+<div id="usersModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetail('usersModal')">&times;</span>
+        <h2>Daftar Member</h2>
+
+        <div class="modal-list">
+            {% for user in users_detail %}
+                <div class="detail-item">
+    <strong>{{ user.username }}</strong>
+
+    <span class="role-badge
+        {% if user.display_role == 'Admin' %}admin
+        {% elif user.display_role == 'Dokter Hewan' %}doctor
+        {% else %}member
+        {% endif %}">
+        {{ user.display_role }}
+    </span>
+</div>
+            {% empty %}
+                <p>Belum ada member.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- POPUP DETAIL KURSUS -->
+<div id="coursesModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetail('coursesModal')">&times;</span>
+        <h2>Daftar Kursus</h2>
+
+        <div class="modal-list">
+            {% for course in courses_detail %}
+                <div class="detail-item">
+                    <strong>{{ course.name }}</strong>
+                    <span>{{ course.category.name|default:"Tanpa kategori" }}</span>
+                </div>
+            {% empty %}
+                <p>Belum ada kursus.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- POPUP DETAIL MODUL -->
+<div id="materialsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetail('materialsModal')">&times;</span>
+        <h2>Daftar Modul & Tips</h2>
+
+        <div class="modal-list">
+            {% for material in materials_detail %}
+                <div class="detail-item">
+                    <strong>{{ material.name }}</strong>
+                    <span>{{ material.course_id.name }}</span>
+                </div>
+            {% empty %}
+                <p>Belum ada modul.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- POPUP DETAIL DISKUSI -->
+<div id="commentsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetail('commentsModal')">&times;</span>
+        <h2>Daftar Diskusi & Komentar</h2>
+
+        <div class="modal-list">
+            {% for item in comments_detail %}
+                <div class="detail-item">
+                    <strong>{{ item.member_id.user_id.username }}</strong>
+                    <p>{{ item.comment }}</p>
+                    <span>
+                        Modul: {{ item.content_id.name }}
+                        | Kursus: {{ item.content_id.course_id.name }}
+                    </span>
+                </div>
+            {% empty %}
+                <p>Belum ada diskusi.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+    <footer>
+        &copy; 2026 MeowCare Hub | Portal Perawatan & Kesehatan Kucing
+    </footer>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {{ monthly_activity|json_script:"monthly-activity-data" }}
+
+    <script>
+        const monthlyActivity = JSON.parse(
+            document.getElementById('monthly-activity-data').textContent
+        );
+
+        const ctx = document.getElementById('chartcanvas').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                datasets: [{
+                    label: 'Jumlah Diskusi & Komentar',
+                    data: monthlyActivity,
+                    borderColor: '#F5A45D',
+                    backgroundColor: 'rgba(249, 115, 22, 0.15)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+    x: {
+        ticks: {
+            color: '#b8c7dc'
+        },
+        grid: {
+            color: 'rgba(255, 255, 255, 0.05)'
+        }
+    },
+    y: {
+        beginAtZero: true,
+        ticks: {
+            color: '#b8c7dc'
+        },
+        grid: {
+            color: 'rgba(255, 255, 255, 0.08)'
+        }
+    }
+}
+            }
+        });
+    </script>
+
+<script>
+// Membuka popup detail
+function openDetail(modalId) {
+    const modal = document.getElementById(modalId);
+
+    if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// Menutup popup detail
+function closeDetail(modalId) {
+    const modal = document.getElementById(modalId);
+
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Menutup popup ketika area luar diklik
+document.querySelectorAll('.modal').forEach(function(modal) {
+    modal.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+});
+
+// Menutup popup menggunakan tombol Escape
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        document.querySelectorAll('.modal').forEach(function(modal) {
+            modal.style.display = 'none';
+        });
+
+        document.body.style.overflow = 'auto';
+    }
+});
+</script>
+</body>
+</html>

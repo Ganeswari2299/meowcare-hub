@@ -1,0 +1,58 @@
+.git
+.gitignore
+.dockerignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+env_django/
+**/env_django/
+venv/
+.venv/
+
+# Local database
+*.sqlite3
+*.db
+postgres-data/
+
+# Private keys and secrets
+*.pem
+*.key
+.env
+.env.*
+
+# Local settings
+code/simplelms/local_settings.py
+
+# Uploaded media
+code/media/
+
+# Generated static files
+code/staticfiles/
+staticfiles/
+
+# Docker Compose
+docker-compose.yml
+
+# Database SQLite
+code/db.sqlite3
+code/db_backup_before_lms_refactor.sqlite3
+**/*.sqlite3
+**/*.db
+
+# PostgreSQL local data
+postgres-data/
+**/postgres-data/
+
+# Local environment and generated files
+code/env_django/
+code/staticfiles/
+code/media/
+
+# Backup dan private media lokal
+code/backup_module_attachments/
+code/backup_payment_proofs_public/
+code/private_media/

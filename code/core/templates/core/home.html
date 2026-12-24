@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeowCare Hub - Portal Panduan & Perawatan Hewan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #071024;
+            --card: #192b44;
+            --accent: #e58a4b;
+            --muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --orange: #b96745;
+            --blue: #17618b;
+        }
+        * { box-sizing: border-box; }
+        body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #071024 0%,
+        #10203b 55%,
+        #192b44 100%
+    );
+    color: #e8edf5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+        .chip {
+            background: rgba(245, 164, 93, 0.07);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #dce6f4;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .chip:hover {
+            background: linear-gradient(110deg, #b96745, #e58a4b);
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(184, 93, 54, 0.2);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+            gap: 0;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            align-items: stretch;
+            background: linear-gradient(
+                135deg,
+                rgba(36, 59, 96, 0.72),
+                rgba(16, 27, 53, 0.94)
+            );
+            border: 1px solid rgba(245, 164, 93, 0.16);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero {
+            padding: 48px;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            padding: 9px 16px;
+            border-radius: 14px;
+            background: rgba(245, 164, 93, 0.10);
+            border: 1px solid rgba(245, 164, 93, 0.22);
+            font-weight: 800;
+            font-size: 25px;
+            letter-spacing: 0.4px;
+            color: #e58a4b;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        p.lead {
+            margin: 4px 0 26px;
+            color: #b8c7dc;
+            max-width: 650px;
+            font-size: 15px;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .features { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; margin-bottom: 24px; }
+        .chip {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #efefef;
+        }
+        .actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, #b96745, #e58a4b);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(184, 93, 54, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(184, 93, 54, 0.35);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.045);
+            color: #dce6f4;
+            border: 1px solid rgba(180, 200, 225, 0.16);
+            transition: all 0.3s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(36, 59, 96, 0.85);
+            border-color: rgba(245, 164, 93, 0.4);
+            color: #e58a4b;
+            transform: translateY(-3px);
+        }
+
+        .hint {
+            margin-top: 30px;
+            padding: 15px 18px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #b8c7dc;
+            background: rgba(245, 164, 93, 0.06);
+            border-left: 3px solid #e58a4b;
+            border-radius: 0 12px 12px 0;
+        }
+
+        aside {
+            padding: 36px 28px;
+            background: linear-gradient(
+                160deg,
+                rgba(11, 23, 48, 0.55),
+                rgba(36, 59, 96, 0.35)
+            );
+            border-left: 1px solid rgba(245, 164, 93, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            justify-content: center;
+        }
+
+        .stat-title {
+            font-size: 14px;
+            color: #e58a4b;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(180, 200, 225, 0.09);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            background: rgba(36, 59, 96, 0.65);
+            border-color: rgba(245, 164, 93, 0.25);
+            transform: translateX(4px);
+        }
+
+        .stat .num {
+            font-size: 27px;
+            font-weight: 900;
+            color: #e58a4b;
+            letter-spacing: -0.5px;
+        }
+        
+        .stat small {
+            display: block;
+            color: #b8c7dc;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+        
+        footer {
+            padding: 16px 10px 0;
+            text-align: center;
+            color: #8296b3;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="logo">🐾 MeowCare Hub</div>
+            <h1>Selamat Datang di MeowCare Hub — Portal Panduan & Perawatan Anabul</h1>
+            <p class="lead">Temukan berbagai informasi dan tips seputar perawatan hewan, pelajari cara menjaga kesehatan kucing, serta saling berbagi pengetahuan dan pengalaman bersama komunitas pecinta hewan.</p>
+            
+            <div class="features">
+                <a href="/all-courses/" class="chip">Kursus</a>
+                <a href="/all-contents/" class="chip">Modul Panduan & Tips</a>
+                <a href="/all-comments/" class="chip">Diskusi Pet Lovers</a>
+                <a href="{% url 'statistik_page' %}" class="chip" style="text-decoration: none; cursor: pointer;">Statistik Komunitas</a>
+            </div>
+
+            <div class="actions">
+                <a class="btn btn-primary" href="/login/">Login MeowCare Hub</a>
+                <a class="btn btn-ghost" href="/page/statistik-user/">Lihat Statistik User</a>
+                <a class="btn btn-ghost" href="/page/statistik-api/">Lihat Statistik MeowCare</a>
+                <a class="btn btn-ghost" href="{% url 'user_list_view' %}">Profiling</a>
+            </div>
+
+            <div class="hint">
+                <strong>Mulai:</strong> Login terlebih dahulu untuk mengakses fitur MeowCare Hub sesuai hak akses akun Anda.
+            </div>
+        </div>
+
+        <aside>
+            <div class="stat-title">Sekilas Statistik Komunitas</div>
+            <div class="stat">
+                <div>
+                    <div class="num" id="stat-courses">-</div>
+                    <small>Total Kursus</small>
+                </div>
+            </div>
+            <div class="stat">
+                <div>
+                    <div class="num" id="stat-users">-</div>
+                    <small>Total Member / User</small>
+                </div>
+            </div>
+            <div class="stat">
+                <div>
+                    <div class="num" id="stat-comments">-</div>
+                    <small>Total Diskusi / Komentar</small>
+                </div>
+            </div>
+            <footer>MeowCare Hub — Portal Panduan dan Perawatan Anabul</footer>
+        </aside>
+    </div>
+
+    <script>
+        (async function() {
+            try {
+                const res = await fetch('/page/home-stats/');
+                if(res.ok) {
+                    const data = await res.json();
+                    document.getElementById('stat-courses').textContent = data.course_count ?? '4';
+                    document.getElementById('stat-users').textContent = data.user_count ?? '4';
+                    document.getElementById('stat-comments').textContent = data.comment_count ?? '2';
+                } else {
+                    document.getElementById('stat-courses').textContent = '4';
+                    document.getElementById('stat-users').textContent = '4';
+                    document.getElementById('stat-comments').textContent = '2';
+                }
+            } catch (e) {
+                document.getElementById('stat-courses').textContent = '4';
+                document.getElementById('stat-users').textContent = '4';
+                document.getElementById('stat-comments').textContent = '2';
+            }
+        })();
+    </script>
+</body>
+</html>

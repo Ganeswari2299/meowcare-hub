@@ -1,0 +1,2014 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pembelajaran - MeowCare Hub</title>
+
+    <style>
+        
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.1px;
+    background: #071024;
+    color: #e8edf5;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+p, label, button, select, textarea, input, th, td {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.navbar {
+    background: linear-gradient(110deg, #10203b, #192b44);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(139, 163, 190, 0.15);
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.brand span {
+    color: #e99a68;
+}
+
+.login-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 75px auto;
+    background: linear-gradient(135deg, #10203b, #192b44 70%, #382b32);
+    padding: 35px;
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.login-container h2,
+.welcome h2 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aebed1;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #dce6f2;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(139, 163, 190, 0.25);
+    border-radius: 10px;
+    font-size: 14px;
+    background: rgba(7, 16, 36, 0.65);
+    color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8192a8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #d98b5b;
+    box-shadow: 0 0 0 3px rgba(217, 139, 91, 0.12);
+}
+
+select option {
+    background: #10203b;
+    color: #ffffff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 12px 18px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    transform: translateY(0);
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.12);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 7px 0 rgba(5, 20, 38, .55),
+                0 12px 22px rgba(0, 0, 0, .28);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    filter: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.btn-login,
+.btn-logout {
+    background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(23, 97, 139, .3);
+}
+
+.btn-add {
+    background: linear-gradient(110deg, #17618b, #b96745);
+    color: white;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.25s ease;
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b8c7d9;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    box-sizing: border-box;
+}
+
+.welcome,
+.section-card {
+    background: linear-gradient(135deg, rgba(16,32,59,.97), rgba(25,43,68,.95) 70%, rgba(91,55,48,.25));
+    padding: 25px;
+    border: 1px solid rgba(139,163,190,.18);
+    border-radius: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+}
+
+.welcome p {
+    color: #b8c7d9;
+    line-height: 1.6;
+}
+
+.role {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 12px;
+    background: rgba(217,139,91,.15);
+    color: #f0ad7d;
+    border: 1px solid rgba(217,139,91,.2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.section-card h2 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.category-header .subtitle {
+    margin: 8px 0 0;
+}
+
+.btn-back {
+    background: rgba(148,163,184,.15);
+    color: #dce6f2;
+    border: 1px solid rgba(148,163,184,.2);
+}
+
+.table-container {
+    overflow-x: auto;
+    background: linear-gradient(135deg, rgba(16,32,59,.97), rgba(25,43,68,.95));
+    border: 1px solid rgba(139,163,190,.18);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid rgba(139,163,190,.12);
+    font-size: 14px;
+    vertical-align: top;
+}
+
+th {
+    background: rgba(7,16,36,.55);
+    color: #e8edf5;
+    font-weight: 800;
+}
+
+td {
+    color: #cbd7e5;
+}
+
+tbody tr:hover {
+    background: rgba(217,139,91,.07);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-edit {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: white;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-delete {
+    background: linear-gradient(110deg, #a74343, #b96745);
+    color: white;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.description-cell {
+    min-width: 250px;
+    max-width: 400px;
+    white-space: pre-line;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.video-link {
+    color: #e99a68;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.video-link:hover {
+    text-decoration: underline;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 9, 22, 0.78);
+    backdrop-filter: blur(7px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-box {
+    position: relative;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #10203b, #192b44 70%, #382b32);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    padding: 30px;
+    border: 1px solid rgba(125,170,205,.18);
+    border-radius: 30px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.48);
+}
+
+.modal-box h3 {
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.modal-box p {
+    color: #b8c7d9;
+    line-height: 1.7;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    width: 50%;
+    height: 44px;
+    padding: 0 12px;
+    margin: 0;
+    line-height: normal;
+}
+
+.btn-cancel {
+    background: rgba(148,163,184,.15);
+    color: #d8e5f2;
+    border: 1px solid rgba(148,163,184,.2);
+}
+
+.info-text {
+    font-size: 12px;
+    color: #9aabc0;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+/* NAVIGASI MENU */
+.menu-navigation {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(139,163,190,.18);
+    flex-wrap: wrap;
+}
+
+.menu-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    color: #cbd7e5;
+    background: rgba(148,163,184,.10);
+    border: 1px solid rgba(139,163,190,.15);
+    transition: all 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(217,139,91,.15);
+    color: #f0ad7d;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.3);
+}
+
+.menu-link.active {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: white;
+    border-color: rgba(147, 197, 253, 0.15);
+    box-shadow: 0 7px 20px rgba(23, 37, 84, 0.2);
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .login-container {
+        margin-top: 45px;
+        padding: 25px;
+    }
+
+    .dashboard {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .welcome,
+    .section-card {
+        padding: 20px;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+
+    .modal-box {
+        padding: 22px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+
+/* MEMPERJELAS TOMBOL DAN LINK DI POPUP */
+.modal-box .video-link,
+.modal-box a {
+    color: #ffb47f !important;
+    font-weight: 800 !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.modal-box .video-link:hover,
+.modal-box a:hover {
+    color: #ffd0a8 !important;
+}
+
+/* TOMBOL BUKA LAMPIRAN */
+.modal-box button,
+.modal-box .btn-edit {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+/* TEKS INFORMASI POPUP */
+.modal-box .info-text {
+    color: #c4d3e5 !important;
+}
+
+
+/* POPUP KONFIRMASI HAPUS MODUL */
+#deleteConfirmContainer .modal-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #10203b,
+        #192b44 70%,
+        #382b32
+    ) !important;
+    border: 1px solid rgba(125, 170, 205, 0.18);
+    border-radius: 30px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48);
+    padding: 32px;
+}
+
+#deleteConfirmContainer .modal-box::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -130px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(238, 145, 83, 0.12);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+#deleteConfirmContainer h3 {
+    position: relative;
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 15px !important;
+}
+
+#deleteConfirmContainer p {
+    position: relative;
+    color: #b8c7d9 !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#deleteConfirmContainer .modal-actions {
+    position: relative;
+    margin-top: 25px;
+}
+
+#deleteConfirmContainer #confirmDeleteButton {
+    background: linear-gradient(110deg, #17618b, #b96745) !important;
+    color: white !important;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 7px 20px rgba(185, 103, 69, 0.2);
+}
+
+#deleteConfirmContainer #confirmDeleteButton:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+#deleteConfirmContainer .btn-cancel {
+    background: rgba(148, 163, 184, 0.15) !important;
+    color: #d8e5f2 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 30px;
+}
+
+#deleteConfirmContainer .btn-cancel:hover {
+    background: rgba(148, 163, 184, 0.25) !important;
+}
+
+#deleteConfirmContainer #deleteMessage {
+    position: relative;
+    color: #b8c7d9;
+}
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">MeowCare <span>Hub</span></div>
+
+    <button
+        id="logoutButton"
+        class="btn-logout hidden"
+        onclick="logout()">
+        Logout
+    </button>
+</nav>
+
+<main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" class="dashboard hidden">
+
+        <div class="welcome">
+
+            <h2 id="welcomeName">Halo!</h2>
+
+            <p>
+                Selamat datang kembali di MeowCare Hub.
+            </p>
+
+            <span id="userRole" class="role"></span>
+
+        </div>
+
+                <!-- NAVIGASI MENU -->
+        <div class="menu-navigation">
+
+            <a href="/courses-api/" class="menu-link">
+                Kursus
+            </a>
+
+            <a href="/contents-api/" class="menu-link active">
+                Modul Pembelajaran
+            </a>
+
+            <a href="/comment-api/" class="menu-link">
+                Ruang Diskusi
+            </a>
+
+            <a href="/users-api/" class="menu-link">
+                 Manajemen User
+            </a>
+
+        </div>
+
+        <!-- PILIH KURSUS -->
+        <div class="section-card">
+
+            <h2>Kursus Pembelajaran</h2>
+
+            <p class="subtitle">
+                Pilih kursus untuk melihat modul dan materi pembelajaran.
+            </p>
+
+            <div class="form-group">
+
+                <label for="courseSelect">
+                    Pilih Kursus
+                </label>
+
+                <select id="courseSelect">
+                    <option value="">Memuat kursus...</option>
+                </select>
+
+            </div>
+
+            <p id="courseMessage" class="message"></p>
+
+        </div>
+
+
+        <!-- DAFTAR MODUL -->
+        <div id="contentSection" class="section-card hidden">
+
+            <div class="category-header">
+
+                <div>
+                    <h2 id="selectedCourseName">
+                        Daftar Modul
+                    </h2>
+
+                    <p class="subtitle">
+                        Daftar modul pembelajaran dalam kursus ini.
+                    </p>
+                </div>
+
+                <button
+                    id="addContentButton"
+                    class="btn-add hidden"
+                    onclick="showAddContentForm()">
+
+                    + Tambah Modul
+
+                </button>
+
+            </div>
+
+            <div id="contentMessage" class="message"></div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Judul Modul</th>
+                            <th>Deskripsi</th>
+                            <th>Video</th>
+                            <th>Modul Induk</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="contentTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Pilih kursus terlebih dahulu.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL TAMBAH DAN EDIT MODUL -->
+<div id="contentFormContainer" class="modal-overlay hidden">
+
+    <div class="modal-box">
+
+        <h3 id="contentFormTitle">
+            Tambah Modul Pembelajaran
+        </h3>
+
+        <form id="contentForm">
+
+            <div class="form-group">
+
+                <label for="contentName">
+                    Judul Modul
+                </label>
+
+                <input
+                    type="text"
+                    id="contentName"
+                    placeholder="Contoh: Panduan Grooming Mandiri"
+                    maxlength="200"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="contentDescription">
+                    Deskripsi
+                </label>
+
+                <textarea
+                    id="contentDescription"
+                    rows="5"
+                    placeholder="Masukkan deskripsi modul"
+                    required></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="contentVideo">
+                    URL Video (Opsional)
+                </label>
+
+                <input
+                    type="url"
+                    id="contentVideo"
+                    placeholder="https://www.youtube.com/watch?v=...">
+
+            </div>
+
+            <div class="form-group">
+    <label for="contentAttachment">Lampiran PDF (Opsional)</label>
+    <input
+        type="file"
+        id="contentAttachment"
+        accept=".pdf,application/pdf">
+
+    <p class="info-text">
+        Format PDF, maksimal 10 MB.
+    </p>
+</div>
+
+            <div class="form-group">
+
+                <label for="parentSelect">
+                    Modul Induk (Opsional)
+                </label>
+
+                <select id="parentSelect">
+                    <option value="">Tidak memiliki modul induk</option>
+                </select>
+
+                <p class="info-text">
+                    Pilih modul lain jika modul ini merupakan submodul.
+                </p>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="submit"
+                    id="saveContentButton"
+                    class="btn-login">
+
+                    Simpan Modul
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    onclick="hideContentForm()">
+
+                    Batal
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="formMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+
+<!-- POPUP KONFIRMASI HAPUS -->
+<div id="deleteConfirmContainer" class="modal-overlay hidden">
+
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+
+        <h3 style="margin-bottom:12px; color:#172b4d;">
+            Konfirmasi Hapus
+        </h3>
+
+        <p style="font-size:14px; line-height:1.6; color:#778198;">
+            Apakah kamu yakin ingin menghapus modul ini?
+            Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                onclick="confirmDeleteContent()"
+                id="confirmDeleteButton"
+                style="background:#d65d55; color:white;">
+
+                Ya, Hapus
+
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="hideDeleteConfirmation()">
+
+                Batal
+
+            </button>
+
+        </div>
+
+        <p id="deleteMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+<!-- MODAL DETAIL MODUL -->
+<div id="contentDetailContainer" class="modal-overlay hidden">
+
+    <div class="modal-box" style="max-width:600px;">
+
+        <h3 style="margin-bottom:20px; color:#3963ac;">
+            Detail Modul
+        </h3>
+
+        <div style="margin-bottom:15px;">
+            <strong>Judul Modul</strong>
+            <p id="detailContentName">-</p>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <strong>Deskripsi</strong>
+            <p id="detailContentDescription">-</p>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <strong>Video Pembelajaran</strong>
+            <p id="detailContentVideo">-</p>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <strong>Modul Induk</strong>
+            <p id="detailContentParent">-</p>
+        </div>
+
+        <div style="margin-bottom:15px;">
+    <strong>Lampiran PDF</strong>
+    <p id="detailContentAttachment">-</p>
+</div>
+
+        <div style="text-align:right; margin-top:20px;">
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="closeContentDetail()">
+                Tutup
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const API_URL = "/api/v2";
+
+    let accessToken = sessionStorage.getItem("accessToken");
+    let currentUser = null;
+
+    let selectedCourseId = null;
+    let selectedCourse = null;
+
+    let courseContents = [];
+
+    let editingContentId = null;
+    let pendingDeleteContentId = null;
+
+
+    // ELEMEN HTML
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutButton = document.getElementById("logoutButton");
+
+
+    // MENGAMBIL PESAN ERROR API
+    function getErrorMessage(data, fallback) {
+
+        if (!data || !data.detail) {
+            return fallback;
+        }
+
+        if (typeof data.detail === "string") {
+            return data.detail;
+        }
+
+        return JSON.stringify(data.detail);
+
+    }
+
+
+    // MENGAMANKAN TEKS HTML
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+
+        });
+
+    }
+
+
+    // MENGAMBIL DATA JSON DARI RESPONSE
+    async function readResponse(response) {
+
+        return await response.json().catch(() => ({}));
+
+    }
+
+
+    // MENENTUKAN HAK AKSES TAMPILAN
+function canManageContent() {
+
+    if (!currentUser) {
+        return false;
+    }
+
+    const isAdmin =
+        currentUser.is_staff ||
+        currentUser.is_superuser;
+
+    const isCourseManager =
+        currentUser.is_veterinarian ||
+        currentUser.is_mentor;
+
+    const isOwner =
+        Number(selectedCourse?.teacherId) === Number(currentUser.id);
+
+    return isAdmin || (isCourseManager && isOwner);
+
+}
+
+
+// MENENTUKAN HAK AKSES MEMBACA MODUL
+function canViewContent() {
+    if (!currentUser || !selectedCourseId) {
+        return false;
+    }
+
+    // Admin dapat membaca semua modul
+    if (currentUser.is_staff || currentUser.is_superuser) {
+        return true;
+    }
+
+    // Mentor dan Dokter Hewan hanya kursus yang dikelola
+    if (currentUser.is_mentor || currentUser.is_veterinarian) {
+        return canManageContent();
+    }
+
+    // Pet Owner hanya dapat membaca kursus yang sudah dibayar
+    return true;
+}
+
+
+    // MENGAMBIL PROFIL PENGGUNA
+    async function loadProfile() {
+
+        const response = await fetch(`${API_URL}/auth/me`, {
+
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+
+        });
+
+        const data = await readResponse(response);
+
+        if (!response.ok) {
+
+            throw new Error(
+                getErrorMessage(data, "Gagal mengambil profil pengguna.")
+            );
+
+        }
+
+        currentUser = data;
+
+        showDashboard();
+
+    }
+
+
+    // MENAMPILKAN DASHBOARD
+    function showDashboard() {
+
+        dashboardSection.classList.remove("hidden");
+        logoutButton.classList.remove("hidden");
+
+        document.getElementById("welcomeName").textContent =
+            `Halo, ${currentUser.first_name || currentUser.username}!`;
+
+        let role = "Pet Owner";
+
+if (currentUser.is_superuser || currentUser.is_staff) {
+
+    role = "Admin";
+
+} else if (currentUser.is_mentor) {
+
+    role = "Mentor";
+
+} else if (currentUser.is_veterinarian) {
+
+    role = "Dokter Hewan";
+
+}
+
+        document.getElementById("userRole").textContent = role;
+
+        const addButton = document.getElementById("addContentButton");
+
+        const canCreateContent =
+    currentUser.is_staff ||
+    currentUser.is_superuser ||
+    currentUser.is_veterinarian ||
+    currentUser.is_mentor;
+
+if (canCreateContent) {
+
+    addButton.classList.remove("hidden");
+
+} else {
+
+    addButton.classList.add("hidden");
+
+}
+
+        loadCourses();
+
+    }
+
+
+    
+// MEMUAT DAFTAR KURSUS
+async function loadCourses() {
+
+    const courseSelect = document.getElementById("courseSelect");
+    const courseMessage = document.getElementById("courseMessage");
+
+    courseSelect.innerHTML = `
+        <option value="">Memuat kursus...</option>
+    `;
+
+    courseMessage.textContent = "";
+
+    try {
+
+        const isAdmin =
+            currentUser.is_staff ||
+            currentUser.is_superuser;
+
+        const isCourseManager =
+            currentUser.is_veterinarian ||
+            currentUser.is_mentor;
+
+        let courseUrl = `${API_URL}/courses-auth?limit=50`;
+
+        // Dokter Hewan hanya mengambil kursus yang dia ajar
+        if (!isAdmin && isCourseManager) {
+            courseUrl += "&only_mine=true";
+        }
+
+        const headers = {
+            "Authorization": `Bearer ${accessToken}`
+        };
+
+        const courseResponse = await fetch(courseUrl, {
+            headers: headers
+        });
+
+        const courseData = await readResponse(courseResponse);
+
+        if (!courseResponse.ok) {
+            throw new Error(
+                getErrorMessage(courseData, "Gagal mengambil daftar kursus.")
+            );
+        }
+
+        let courses = Array.isArray(courseData)
+            ? courseData
+            : (courseData.items || []);
+
+        // Pet Owner hanya melihat kursus yang sudah lunas
+        if (!isAdmin && !isCourseManager) {
+
+            const enrollmentResponse = await fetch(
+                `${API_URL}/enrollments?limit=50`,
+                { headers: headers }
+            );
+
+            const enrollmentData = await readResponse(enrollmentResponse);
+
+            if (!enrollmentResponse.ok) {
+                throw new Error(
+                    getErrorMessage(
+                        enrollmentData,
+                        "Gagal mengambil data pendaftaran."
+                    )
+                );
+            }
+
+            const enrollments = Array.isArray(enrollmentData)
+                ? enrollmentData
+                : (enrollmentData.items || []);
+
+            const paidCourseIds = enrollments
+                .filter(enrollment => enrollment.status === "paid")
+                .map(enrollment => Number(enrollment.course_id));
+
+            courses = courses.filter(course =>
+                paidCourseIds.includes(Number(course.id))
+            );
+        }
+
+        if (courses.length === 0) {
+
+            courseSelect.innerHTML = `
+                <option value="">Belum ada kursus yang dapat diakses</option>
+            `;
+
+            return;
+        }
+
+        courseSelect.innerHTML = `
+            <option value="">-- Pilih Kursus --</option>
+        `;
+
+        courses.forEach(course => {
+
+    const option = document.createElement("option");
+
+    option.value = course.id;
+    option.textContent = course.name;
+
+    option.dataset.teacherId = course.teacher?.id ?? "";
+
+    courseSelect.appendChild(option);
+
+});
+
+    } catch (error) {
+
+        courseSelect.innerHTML = `
+            <option value="">Gagal memuat kursus</option>
+        `;
+
+        courseMessage.style.color = "#d65d55";
+        courseMessage.textContent = error.message;
+
+    }
+
+}
+
+    // MEMILIH KURSUS
+    document.getElementById("courseSelect")
+        .addEventListener("change", async function() {
+
+            const courseId = this.value;
+
+            selectedCourseId = courseId || null;
+
+            if (!courseId) {
+
+                selectedCourse = null;
+
+                document.getElementById("contentSection")
+                    .classList.add("hidden");
+
+                return;
+
+            }
+
+            const selectedOption = this.options[this.selectedIndex];
+
+            selectedCourse = {
+                id: courseId,
+                name: selectedOption.textContent,
+                teacherId: selectedOption.dataset.teacherId
+            };
+
+            document.getElementById("selectedCourseName").textContent =
+                selectedCourse.name;
+
+            document.getElementById("contentSection")
+                .classList.remove("hidden");
+
+            await loadContents();
+
+        });
+
+
+    // MEMUAT DAFTAR MODUL
+    async function loadContents() {
+
+        if (!selectedCourseId || !canViewContent()) {
+            return;
+        }
+
+        const tbody = document.getElementById("contentTableBody");
+        const message = document.getElementById("contentMessage");
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" style="padding:15px;">
+                    Memuat data modul...
+                </td>
+            </tr>
+        `;
+
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/courses/${selectedCourseId}/contents?limit=50`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+                }
+            );
+
+            const data = await readResponse(response);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    getErrorMessage(data, "Gagal mengambil data modul.")
+                );
+
+            }
+
+            courseContents = Array.isArray(data)
+                ? data
+                : (data.items || []);
+
+            if (courseContents.length === 0) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="padding:15px;">
+                            Belum ada modul pada kursus ini.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+            const contentMap = new Map(
+                courseContents.map(content => [
+                    Number(content.id),
+                    content.name
+                ])
+            );
+
+            tbody.innerHTML = courseContents.map(content => {
+
+                const parentName = content.parent_id
+                    ? contentMap.get(Number(content.parent_id)) || `ID ${content.parent_id}`
+                    : "-";
+
+                const videoLink = content.video_url
+                    ? `
+                        <a
+                            class="video-link"
+                            href="${escapeHTML(content.video_url)}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Buka Video
+                        </a>
+                    `
+                    : "-";
+
+                const actionButtons = canManageContent()
+                    ? `
+                        <div class="action-buttons">
+
+                            <button
+                                class="btn-edit"
+                                onclick="editContent(${Number(content.id)})">
+                                Edit
+                            </button>
+
+                            <button
+                                class="btn-delete"
+                                onclick="deleteContent(${Number(content.id)})">
+                                Hapus
+                            </button>
+
+                        </div>
+                    `
+                    : "-";
+
+                return `
+                    <tr>
+
+                        <td>${escapeHTML(content.id)}</td>
+
+                        <td>
+                            <button
+                                type="button"
+                                class="btn-detail-content"
+                                onclick="viewContent(${Number(content.id)})">
+                                ${escapeHTML(content.name)}
+                            </button>
+                        </td>
+
+                        <td class="description-cell">
+                            ${escapeHTML(content.description || "-")}
+                        </td>
+
+                        <td>${videoLink}</td>
+
+                        <td>${escapeHTML(parentName)}</td>
+
+                        <td>${actionButtons}</td>
+
+                    </tr>
+                `;
+
+            }).join("");
+
+        } catch (error) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="padding:15px; color:#d65d55;">
+                        ${escapeHTML(error.message)}
+                    </td>
+                </tr>
+            `;
+
+            message.style.color = "#d65d55";
+            message.textContent = "Data modul gagal dimuat.";
+
+        }
+
+    }
+
+
+    // MEMBUAT PILIHAN MODUL INDUK
+    function loadParentOptions(currentId = null, selectedParentId = null) {
+
+        const parentSelect = document.getElementById("parentSelect");
+
+        parentSelect.innerHTML = `
+            <option value="">Tidak memiliki modul induk</option>
+        `;
+
+        courseContents.forEach(content => {
+
+            if (Number(content.id) === Number(currentId)) {
+                return;
+            }
+
+            const option = document.createElement("option");
+
+            option.value = content.id;
+            option.textContent = content.name;
+
+            if (
+                selectedParentId !== null &&
+                Number(selectedParentId) === Number(content.id)
+            ) {
+
+                option.selected = true;
+
+            }
+
+            parentSelect.appendChild(option);
+
+        });
+
+    }
+
+
+    // MENAMPILKAN FORM TAMBAH MODUL
+    function showAddContentForm() {
+
+        if (!selectedCourseId) {
+            return;
+        }
+
+        editingContentId = null;
+
+        document.getElementById("contentForm").reset();
+
+        document.getElementById("contentFormTitle").textContent =
+            "Tambah Modul Pembelajaran";
+
+        document.getElementById("formMessage").textContent = "";
+
+        document.getElementById("saveContentButton").disabled = false;
+
+        loadParentOptions();
+
+        document.getElementById("contentFormContainer")
+            .classList.remove("hidden");
+
+    }
+
+
+    // MENUTUP FORM MODUL
+    function hideContentForm() {
+
+        document.getElementById("contentFormContainer")
+            .classList.add("hidden");
+
+        document.getElementById("contentForm").reset();
+
+        document.getElementById("formMessage").textContent = "";
+
+        editingContentId = null;
+
+        document.getElementById("saveContentButton").disabled = false;
+
+    }
+
+
+    // MELIHAT DETAIL MODUL
+async function viewContent(contentId) {
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/contents/${contentId}`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Gagal mengambil detail modul.");
+        }
+
+        document.getElementById("detailContentName").textContent =
+            data.name || "-";
+
+        document.getElementById("detailContentDescription").textContent =
+            data.description || "-";
+
+        const videoElement = document.getElementById("detailContentVideo");
+
+        if (data.video_url) {
+            const link = document.createElement("a");
+            link.href = data.video_url;
+            link.textContent = "Buka Video";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            videoElement.replaceChildren(link);
+        } else {
+            videoElement.textContent = "-";
+        }
+
+        const parentContent = courseContents.find(
+            content => Number(content.id) === Number(data.parent_id)
+        );
+
+        document.getElementById("detailContentParent").textContent =
+            parentContent ? parentContent.name : "-";
+
+        // MENAMPILKAN LAMPIRAN PDF
+const attachmentElement = document.getElementById(
+    "detailContentAttachment"
+);
+
+attachmentElement.innerHTML = "";
+
+if (data.file_attachment) {
+
+    const attachmentLink = document.createElement("a");
+
+    attachmentLink.href = "#";
+attachmentLink.textContent = "Buka Lampiran PDF";
+
+attachmentLink.addEventListener("click", async function (event) {
+    event.preventDefault();
+
+    const token = sessionStorage.getItem("accessToken");
+
+    if (!token) {
+        alert("Sesi login tidak ditemukan. Silakan login kembali.");
+        return;
+    }
+
+    const newTab = window.open("about:blank", "_blank");
+
+    if (!newTab) {
+        alert("Izinkan pop-up pada browser untuk membuka PDF.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/v2/contents/${data.id}/attachment`,
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Tidak dapat membuka lampiran PDF.");
+        }
+
+        const blob = await response.blob();
+        const fileUrl = URL.createObjectURL(blob);
+
+        newTab.location.href = fileUrl;
+
+        setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
+
+    } catch (error) {
+        newTab.close();
+        alert(error.message);
+    }
+});
+
+    attachmentElement.appendChild(attachmentLink);
+
+} else {
+
+    attachmentElement.textContent = "Tidak ada lampiran PDF.";
+
+}
+
+        document.getElementById("contentDetailContainer")
+            .classList.remove("hidden");
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// MENUTUP DETAIL MODUL
+function closeContentDetail() {
+
+    document.getElementById("contentDetailContainer")
+        .classList.add("hidden");
+
+}
+
+    // MENGAMBIL DETAIL MODUL UNTUK EDIT
+    async function editContent(contentId) {
+
+    if (!canManageContent()) {
+        return;
+    }
+
+    try {
+
+            const response = await fetch(
+                `${API_URL}/contents/${contentId}`,
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+                }
+            );
+
+            const content = await readResponse(response);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    getErrorMessage(content, "Gagal mengambil detail modul.")
+                );
+
+            }
+
+            editingContentId = contentId;
+
+            document.getElementById("contentFormTitle").textContent =
+                "Edit Modul Pembelajaran";
+
+            document.getElementById("contentName").value =
+                content.name || "";
+
+            document.getElementById("contentDescription").value =
+                content.description || "";
+
+            document.getElementById("contentVideo").value =
+                content.video_url || "";
+
+            loadParentOptions(contentId, content.parent_id);
+
+            document.getElementById("formMessage").textContent = "";
+
+            document.getElementById("saveContentButton").disabled = false;
+
+            document.getElementById("contentFormContainer")
+                .classList.remove("hidden");
+
+        } catch (error) {
+
+            alert(error.message);
+
+        }
+
+    }
+
+
+    // MENAMBAH DAN MENGEDIT MODUL
+    document.getElementById("contentForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const formMessage = document.getElementById("formMessage");
+            const saveButton = document.getElementById("saveContentButton");
+
+            const name = document.getElementById("contentName").value.trim();
+
+            const description = document.getElementById("contentDescription")
+                .value.trim();
+
+            const videoUrl = document.getElementById("contentVideo")
+                .value.trim();
+
+            const parentValue = document.getElementById("parentSelect").value;
+
+            const parentId = parentValue === ""
+                ? null
+                : Number(parentValue);
+
+            const attachmentFile = document.getElementById("contentAttachment").files[0];
+
+            if (attachmentFile) {
+
+    if (!attachmentFile.name.toLowerCase().endsWith(".pdf")) {
+
+        formMessage.style.color = "#d65d55";
+        formMessage.textContent = "Lampiran harus berupa file PDF.";
+
+        return;
+
+    }
+
+    if (attachmentFile.size > 10 * 1024 * 1024) {
+
+        formMessage.style.color = "#d65d55";
+        formMessage.textContent = "Ukuran PDF maksimal 10 MB.";
+
+        return;
+
+    }
+
+}
+
+            if (!name || !description) {
+
+                formMessage.style.color = "#d65d55";
+                formMessage.textContent =
+                    "Judul modul dan deskripsi wajib diisi.";
+
+                return;
+
+            }
+
+            if (videoUrl) {
+
+                try {
+
+                    const parsedUrl = new URL(videoUrl);
+
+                    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+                        throw new Error();
+                    }
+
+                } catch {
+
+                    formMessage.style.color = "#d65d55";
+                    formMessage.textContent =
+                        "URL video harus berupa alamat HTTP atau HTTPS yang valid.";
+
+                    return;
+
+                }
+
+            }
+
+            const isEditing = editingContentId !== null;
+
+            const url = isEditing
+                ? `${API_URL}/contents/${editingContentId}`
+                : `${API_URL}/courses/${selectedCourseId}/contents`;
+
+            const method = isEditing ? "PUT" : "POST";
+
+            saveButton.disabled = true;
+
+            formMessage.style.color = "#778198";
+            formMessage.textContent = "Menyimpan modul...";
+
+            try {
+
+                const response = await fetch(url, {
+
+                    method: method,
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${accessToken}`
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        description: description,
+                        video_url: videoUrl || null,
+                        parent_id: parentId
+                    })
+
+                });
+
+                const data = await readResponse(response);
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        getErrorMessage(data, "Gagal menyimpan modul.")
+                    );
+
+                }
+
+                    // MENGUNGGAH LAMPIRAN PDF JIKA ADA
+const savedContentId = isEditing
+    ? editingContentId
+    : data.id;
+
+if (attachmentFile) {
+
+    const uploadFormData = new FormData();
+
+    uploadFormData.append("file", attachmentFile);
+
+    const uploadResponse = await fetch(
+        `${API_URL}/contents/${savedContentId}/attachment`,
+        {
+            method: "POST",
+
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            },
+
+            body: uploadFormData
+        }
+    );
+
+    const uploadData = await readResponse(uploadResponse);
+
+    if (!uploadResponse.ok) {
+
+        throw new Error(
+            getErrorMessage(uploadData, "Gagal mengunggah lampiran PDF.")
+        );
+
+    }
+
+}
+
+                formMessage.style.color = "green";
+
+                formMessage.textContent = isEditing
+                    ? "Modul berhasil diperbarui!"
+                    : "Modul berhasil ditambahkan!";
+
+                editingContentId = null;
+
+                await loadContents();
+
+                setTimeout(function() {
+                    hideContentForm();
+                }, 1000);
+
+            } catch (error) {
+
+                formMessage.style.color = "#d65d55";
+                formMessage.textContent = error.message;
+
+            } finally {
+
+                saveButton.disabled = false;
+
+            }
+
+        });
+
+
+    // MENAMPILKAN POPUP KONFIRMASI HAPUS
+    function deleteContent(contentId) {
+
+    if (!canManageContent()) {
+        return;
+    }
+
+    pendingDeleteContentId = contentId;
+
+        document.getElementById("deleteMessage").textContent = "";
+
+        document.getElementById("confirmDeleteButton").disabled = false;
+
+        document.getElementById("deleteConfirmContainer")
+            .classList.remove("hidden");
+
+    }
+
+
+    // MENUTUP POPUP KONFIRMASI HAPUS
+    function hideDeleteConfirmation() {
+
+        document.getElementById("deleteConfirmContainer")
+            .classList.add("hidden");
+
+        document.getElementById("deleteMessage").textContent = "";
+
+        pendingDeleteContentId = null;
+
+    }
+
+
+    // MENJALANKAN PENGHAPUSAN MODUL
+    async function confirmDeleteContent() {
+
+        if (pendingDeleteContentId === null) {
+            return;
+        }
+
+        const contentId = pendingDeleteContentId;
+
+        const deleteButton = document.getElementById("confirmDeleteButton");
+        const deleteMessage = document.getElementById("deleteMessage");
+
+        deleteButton.disabled = true;
+
+        deleteMessage.style.color = "#778198";
+        deleteMessage.textContent = "Menghapus modul...";
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/contents/${contentId}`,
+                {
+                    method: "DELETE",
+
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+                }
+            );
+
+            const data = await readResponse(response);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    getErrorMessage(data, "Gagal menghapus modul.")
+                );
+
+            }
+
+            deleteMessage.style.color = "green";
+            deleteMessage.textContent = "Modul berhasil dihapus!";
+
+            pendingDeleteContentId = null;
+
+            await loadContents();
+
+            setTimeout(function() {
+                hideDeleteConfirmation();
+            }, 1000);
+
+        } catch (error) {
+
+            deleteMessage.style.color = "#d65d55";
+            deleteMessage.textContent = error.message;
+
+            deleteButton.disabled = false;
+
+        }
+
+    }
+
+
+    // LOGOUT
+function logout() {
+
+    accessToken = null;
+    currentUser = null;
+
+    sessionStorage.removeItem("accessToken");
+
+    window.location.replace("/login/");
+}
+
+// MEMULIHKAN SESI LOGIN
+async function restoreSession() {
+
+    if (!accessToken) {
+        window.location.replace("/login/");
+        return;
+    }
+
+    try {
+        await loadProfile();
+
+    } catch (error) {
+        accessToken = null;
+        currentUser = null;
+
+        sessionStorage.removeItem("accessToken");
+
+        window.location.replace("/login/");
+    }
+}
+
+// MENJALANKAN PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
+restoreSession();
+
+</script>
+
+</body>
+</html>

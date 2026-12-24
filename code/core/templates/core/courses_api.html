@@ -1,0 +1,2779 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeowCare Hub</title>
+
+    <style>
+        
+/* ========================================
+   FONT UTAMA MEOWCARE HUB
+======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.1px;
+    background: #071024;
+    color: #e8edf5;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+
+p, label, button, input, textarea, select, th, td, a {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+.navbar {
+    background: linear-gradient(110deg, #10203b, #192b44);
+    border-bottom: 1px solid rgba(139, 163, 190, 0.18);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    color: #e58a4b;
+}
+
+.btn-logout {
+    background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(23, 97, 139, .3);
+    font-weight: 400;
+}
+
+.btn-logout:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, .65),
+        0 12px 22px rgba(0, 0, 0, .28);
+}
+
+.btn-logout:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+/* ========================================
+   DASHBOARD
+======================================== */
+.dashboard {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.welcome {
+    background: linear-gradient(
+        135deg,
+        rgba(16, 32, 59, 0.97),
+        rgba(25, 43, 68, 0.95) 70%,
+        rgba(91, 55, 48, 0.25)
+    );
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.welcome h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.role {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 15px;
+    background: rgba(185, 103, 69, 0.15);
+    border: 1px solid rgba(229, 138, 75, 0.25);
+    color: #f5a45d;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ========================================
+   NAVIGASI MENU
+======================================== */
+.menu-navigation {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(139, 163, 190, 0.18);
+}
+
+.menu-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    color: #cbd5e1;
+    background: rgba(30, 49, 76, 0.75);
+    border: 1px solid rgba(139, 163, 190, 0.12);
+    transition: all 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(185, 103, 69, 0.18);
+    color: #f5a45d;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.3);
+}
+
+.menu-link.active {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: white;
+    border-color: rgba(147, 197, 253, 0.15);
+    box-shadow: 0 7px 20px rgba(23, 37, 84, 0.2);
+}
+
+/* ========================================
+   HEADER KURSUS
+======================================== */
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.category-header h2 {
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.btn-add {
+    background: linear-gradient(110deg, #17618b, #b96745);
+    color: white;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.25s ease;
+}
+
+.btn-add:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, .65),
+        0 12px 22px rgba(0, 0, 0, .28);
+}
+
+.btn-add:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+/* ========================================
+   TABEL
+======================================== */
+.table-container {
+    overflow-x: auto;
+    background: linear-gradient(
+        135deg,
+        rgba(16, 32, 59, 0.97),
+        rgba(25, 43, 68, 0.95) 70%,
+        rgba(91, 55, 48, 0.25)
+    );
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    padding: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(139, 163, 190, 0.12);
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+th {
+    background: rgba(7, 16, 36, 0.55);
+    color: #e8edf5;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: background 0.25s ease;
+}
+
+tbody tr:hover {
+    background: rgba(217, 139, 91, 0.07);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   TOMBOL AKSI
+======================================== */
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-edit {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: white;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-delete {
+    background: linear-gradient(110deg, #a74343, #b96745);
+    color: white;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(120, 65, 35, 0.45),
+        0 12px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn-edit:active,
+.btn-delete:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   PERATAAN KOLOM MANAJEMEN PENDAFTARAN
+======================================== */
+#manageEnrollmentSection th:nth-child(1),
+#manageEnrollmentSection td:nth-child(1),
+#manageEnrollmentSection th:nth-child(4),
+#manageEnrollmentSection td:nth-child(4),
+#manageEnrollmentSection th:nth-child(5),
+#manageEnrollmentSection td:nth-child(5),
+#manageEnrollmentSection th:nth-child(6),
+#manageEnrollmentSection td:nth-child(6) {
+    text-align: center;
+}
+
+#manageEnrollmentSection th:nth-child(2),
+#manageEnrollmentSection td:nth-child(2),
+#manageEnrollmentSection th:nth-child(3),
+#manageEnrollmentSection td:nth-child(3) {
+    text-align: left;
+}
+
+/* PERAPIAN TOMBOL AKSI PENDAFTARAN */
+#manageEnrollmentSection td:nth-child(5) {
+    text-align: center;
+}
+
+#manageEnrollmentSection td:nth-child(5) > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#manageEnrollmentSection td:nth-child(5) a,
+#manageEnrollmentSection td:nth-child(5) button,
+#manageEnrollmentSection td:nth-child(6) button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border-radius: 30px;
+}
+
+/* ========================================
+   FORM DAN INPUT
+======================================== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #d8e5f2;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(139, 163, 190, 0.25);
+    border-radius: 11px;
+    background: rgba(7, 16, 36, 0.65);
+    color: #e8edf5;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #718096;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #e58a4b;
+    box-shadow: 0 0 0 3px rgba(229, 138, 75, 0.12);
+}
+
+select option {
+    background: #10203b;
+    color: #e8edf5;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ========================================
+   POPUP / MODAL
+======================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 9, 22, 0.82);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-box {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #10203b,
+        #192b44 70%,
+        #382b32
+    );
+    border: 1px solid rgba(125, 170, 205, 0.18);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 24px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48);
+}
+
+.modal-box h3 {
+    margin-bottom: 20px;
+    color: #ffffff !important;
+    font-size: 21px;
+}
+
+.modal-box h4 {
+    color: #f5a45d !important;
+}
+
+.modal-box p {
+    color: #b8c7d9 !important;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    width: 50%;
+    min-height: 44px;
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.btn-login {
+    background: linear-gradient(110deg, #17618b, #b96745);
+    color: white;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.btn-cancel {
+    background: rgba(148, 163, 184, 0.15);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #d8e5f2;
+}
+
+.btn-cancel:hover {
+    background: rgba(148, 163, 184, 0.25);
+}
+
+/* ========================================
+   PESAN STATUS
+======================================== */
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 700px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .dashboard {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .menu-navigation {
+        gap: 8px;
+    }
+
+    .menu-link {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .category-header {
+        align-items: flex-start;
+    }
+
+    .modal-box {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+
+/* POPUP KONFIRMASI HAPUS - MEOWCARE STYLE */
+#deleteConfirmContainer .modal-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #10203b,
+        #192b44 70%,
+        #382b32
+    ) !important;
+    border: 1px solid rgba(125, 170, 205, 0.18);
+    border-radius: 30px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48);
+    padding: 32px;
+}
+
+#deleteConfirmContainer .modal-box::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -130px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(238, 145, 83, 0.12);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+#deleteConfirmContainer h3 {
+    position: relative;
+    color: #ffffff !important;
+    font-size: 21px;
+    margin-bottom: 15px !important;
+}
+
+#deleteConfirmContainer p {
+    position: relative;
+    color: #b8c7d9 !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#deleteConfirmContainer .modal-actions {
+    position: relative;
+    margin-top: 25px;
+}
+
+#deleteConfirmContainer #confirmDeleteButton {
+    background: linear-gradient(110deg, #17618b, #b96745) !important;
+    color: white !important;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 7px 20px rgba(185, 103, 69, 0.2);
+}
+
+#deleteConfirmContainer #confirmDeleteButton:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow:
+        0 8px 0 #102b4c,
+        0 13px 20px rgba(0, 0, 0, 0.35);
+}
+
+#deleteConfirmContainer #confirmDeleteButton:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #102b4c,
+        0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+#deleteConfirmContainer .btn-cancel {
+    background: rgba(148, 163, 184, 0.15);
+    color: #d8e5f2 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 50px;
+}
+
+#deleteConfirmContainer .btn-cancel:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #3b5678, #243b60);
+    box-shadow:
+        0 8px 0 #0c192d,
+        0 13px 18px rgba(0, 0, 0, 0.3);
+}
+
+#deleteConfirmContainer .btn-cancel:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #0c192d,
+        0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* POPUP HAPUS PENDAFTARAN - SAMA DENGAN RUANG DISKUSI */
+#deleteEnrollmentConfirmContainer .modal-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #10203b,
+        #192b44 70%,
+        #382b32
+    ) !important;
+    border: 1px solid rgba(125, 170, 205, 0.18);
+    border-radius: 30px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48);
+    padding: 32px;
+}
+
+#deleteEnrollmentConfirmContainer .modal-box::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -130px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(238, 145, 83, 0.12);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+#deleteEnrollmentConfirmContainer h3 {
+    position: relative;
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 15px !important;
+}
+
+#deleteEnrollmentConfirmContainer p {
+    position: relative;
+    color: #b8c7d9 !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#deleteEnrollmentConfirmContainer .modal-actions {
+    position: relative;
+    margin-top: 25px;
+}
+
+
+/* TOMBOL KONFIRMASI HAPUS */
+#deleteEnrollmentConfirmContainer #confirmDeleteEnrollmentButton {
+    background: linear-gradient(
+        110deg,
+        #17618b 0%,
+        #243B60 55%,
+        #b96745 100%
+    ) !important;
+    color: white !important;
+    border: none;
+    border-radius: 50px;
+    box-shadow:
+        0 5px 0 #102b4c,
+        0 9px 16px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+#deleteEnrollmentConfirmContainer #confirmDeleteEnrollmentButton:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow:
+        0 8px 0 #102b4c,
+        0 13px 20px rgba(0, 0, 0, 0.35);
+}
+
+#deleteEnrollmentConfirmContainer #confirmDeleteEnrollmentButton:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #102b4c,
+        0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* TOMBOL BATAL */
+#deleteEnrollmentConfirmContainer .btn-cancel {
+    background: linear-gradient(145deg, #304765, #192b44);
+    color: #e8edf5 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 50px;
+    box-shadow:
+        0 5px 0 #0c192d,
+        0 9px 15px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+}
+
+#deleteEnrollmentConfirmContainer .btn-cancel:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #3b5678, #243b60);
+    box-shadow:
+        0 8px 0 #0c192d,
+        0 13px 18px rgba(0, 0, 0, 0.3);
+}
+
+#deleteEnrollmentConfirmContainer .btn-cancel:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #0c192d,
+        0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==============================
+   POPUP KONFIRMASI PENDAFTARAN
+============================== */
+
+.enroll-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #192b44, #10203b);
+    border: 1px solid rgba(229, 138, 75, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.enroll-modal-header {
+    margin-bottom: 22px;
+}
+
+.enroll-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(229, 138, 75, 0.13);
+    border: 1px solid rgba(229, 138, 75, 0.3);
+    color: #e58a4b;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.enroll-modal-header h3 {
+    margin: 0 0 8px;
+    color: #e58a4b;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.enroll-modal-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.enroll-course-detail {
+    padding: 18px;
+    margin: 18px 0;
+    text-align: left;
+    background: rgba(7, 16, 36, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 13px;
+}
+
+.enroll-detail-group {
+    margin-bottom: 16px;
+}
+
+.enroll-detail-group:last-child {
+    margin-bottom: 0;
+}
+
+.enroll-detail-group > p:first-child {
+    margin: 0 0 6px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.enroll-detail-group h4 {
+    margin: 0;
+    color: #e8edf5;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.enroll-detail-group .enroll-description {
+    margin: 0;
+    color: #c4d0df;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.enroll-price-group {
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.enroll-price-group h4 {
+    color: #e58a4b;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.enroll-message {
+    margin: 18px 0;
+    color: #b8c7dc;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.enroll-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+
+.btn-confirm-enroll,
+.enroll-actions .btn-cancel {
+    flex: 1;
+    min-height: 43px;
+    padding: 11px 20px;
+    border-radius: 11px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* TOMBOL YA, DAFTAR */
+.btn-confirm-enroll {
+    color: #fff;
+    background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+    border: none;
+    box-shadow:
+        0 5px 0 #102b4c,
+        0 9px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-confirm-enroll:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow:
+        0 8px 0 #102b4c,
+        0 13px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-confirm-enroll:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #102b4c,
+        0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* TOMBOL BATAL */
+.enroll-actions .btn-cancel {
+    color: #e8edf5;
+    background: linear-gradient(145deg, #304765, #192b44);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow:
+        0 5px 0 #0c192d,
+        0 9px 15px rgba(0, 0, 0, 0.25);
+}
+
+.enroll-actions .btn-cancel:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #3b5678, #243b60);
+    box-shadow:
+        0 8px 0 #0c192d,
+        0 13px 18px rgba(0, 0, 0, 0.3);
+}
+
+.enroll-actions .btn-cancel:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #0c192d,
+        0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+    .enroll-modal {
+        padding: 24px 20px;
+    }
+
+    .enroll-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* TOMBOL POPUP TAMBAH / EDIT KURSUS */
+#courseFormContainer .modal-actions button {
+    border-radius: 50px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+/* TOMBOL SIMPAN */
+#courseFormContainer #saveCourseButton {
+    background: linear-gradient(
+        110deg,
+        #17618b 0%,
+        #243B60 55%,
+        #b96745 100%
+    ) !important;
+    color: #ffffff !important;
+    border: none;
+    box-shadow:
+        0 5px 0 #102b4c,
+        0 9px 15px rgba(0, 0, 0, 0.3);
+}
+
+#courseFormContainer #saveCourseButton:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow:
+        0 8px 0 #102b4c,
+        0 13px 20px rgba(0, 0, 0, 0.35);
+}
+
+#courseFormContainer #saveCourseButton:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #102b4c,
+        0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* TOMBOL BATAL */
+#courseFormContainer .btn-cancel {
+    border-radius: 50px !important;
+    background: linear-gradient(145deg, #304765, #192b44);
+    color: #e8edf5 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow:
+        0 5px 0 #0c192d,
+        0 9px 15px rgba(0, 0, 0, 0.25);
+}
+
+#courseFormContainer .btn-cancel:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #3b5678, #243b60);
+    box-shadow:
+        0 8px 0 #0c192d,
+        0 13px 18px rgba(0, 0, 0, 0.3);
+}
+
+#courseFormContainer .btn-cancel:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 1px 0 #0c192d,
+        0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">MeowCare <span>Hub</span></div>
+
+        <button
+            id="logoutButton"
+            class="btn-logout hidden"
+            onclick="logout()">
+            Logout
+        </button>
+    </nav>
+
+    <main>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="dashboard hidden">
+
+            <div class="welcome">
+
+                <h2 id="welcomeName">Halo!</h2>
+
+                <p>
+                    Selamat datang kembali di MeowCare Hub.
+                </p>
+
+                <span id="userRole" class="role"></span>
+
+            </div>
+
+                        <!-- NAVIGASI MENU -->
+            <div class="menu-navigation">
+
+                <a href="/courses-api/" class="menu-link active">
+                    Kursus
+                </a>
+
+                <a href="/contents-api/" class="menu-link">
+                    Modul Pembelajaran
+                </a>
+
+                <a href="/comment-api/" class="menu-link">
+                    Ruang Diskusi
+                </a>
+
+                <a href="/users-api/" class="menu-link">
+                    Manajemen User
+                </a>
+
+            </div>
+
+            <!-- HEADER KATEGORI -->
+            <div class="category-header">
+
+                <div>
+                    <h2>Kursus</h2>
+
+                    <p class="subtitle">
+                        Daftar kursus pembelajaran perawatan hewan di MeowCare Hub.
+                    </p>
+                </div>
+
+                <button
+                    id="addCourseButton"
+                    class="btn-add hidden"
+                    onclick="showAddCourseForm()">
+
+                    + Tambah Kursus
+
+                </button>
+
+            </div>
+
+
+            <div id="courseMessage" class="message"></div>
+
+
+            <!-- MODAL FORM KATEGORI -->
+            <div id="courseFormContainer" class="modal-overlay hidden">
+
+                <div class="modal-box">
+
+                    <h3 id="courseFormTitle">
+                        Tambah Kursus
+                    </h3>
+
+                    <form id="courseForm">
+
+                        <div class="form-group">
+                            <label for="courseName">
+                                Nama Kursus
+                            </label>
+
+                            <input
+                                type="text"
+                                id="courseName"
+                                placeholder="Contoh: Perawatan Kucing"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="courseDescription">
+                                Deskripsi
+                            </label>
+
+                        <div class="form-group">
+                            <label for="courseCategory">
+                                Kategori Pembelajaran
+                            </label>
+                            <select id="courseCategory" required>
+                                <option value="">Pilih Kategori Pembelajaran</option>
+                            </select>
+                        </div>
+
+                            <textarea
+                                id="courseDescription"
+                                placeholder="Masukkan deskripsi kategori"
+                                rows="4"
+                                required></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="coursePrice">
+                                Harga (Rp)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="coursePrice"
+                                placeholder="Contoh: 50000"
+                                min="0"
+                                required>
+
+                        </div>
+<!-- PILIH MENTOR -->
+<div class="form-group">
+    <label for="courseTeacher">
+        Mentor / Dokter Hewan
+    </label>
+    <select id="courseTeacher">
+        <option value="">Pilih Mentor</option>
+    </select>
+</div>
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="submit"
+                                id="saveCourseButton"
+                                class="btn-login">
+
+                                Simpan Kursus
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn-cancel"
+                                onclick="hideCourseForm()">
+
+                                Batal
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="formMessage" class="message"></p>
+
+                </div>
+
+            </div>
+
+
+<!-- POPUP KONFIRMASI HAPUS -->
+<div id="deleteConfirmContainer" class="modal-overlay hidden">
+
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+
+        <h3 style="margin-bottom:12px; color:#172b4d;">
+            Konfirmasi Hapus
+        </h3>
+
+        <p style="font-size:14px; line-height:1.6; color:#778198;">
+            Apakah kamu yakin ingin menghapus kategori ini?
+            Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                onclick="confirmDeleteCourse()"
+                id="confirmDeleteButton"
+                style="background:#d65d55; color:white;">
+
+                Ya, Hapus
+
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="hideDeleteConfirmation()">
+
+                Batal
+
+            </button>
+
+        </div>
+
+        <p id="deleteMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+
+
+<!-- POPUP KONFIRMASI ENROLL -->
+<div id="enrollConfirmContainer" class="modal-overlay hidden">
+
+    <div class="modal-box enroll-modal">
+
+        <div class="enroll-modal-header">
+            <div class="enroll-icon">✓</div>
+            <h3>Konfirmasi Pendaftaran</h3>
+            <p>Periksa kembali detail kursus sebelum mendaftar.</p>
+        </div>
+
+        <!-- DETAIL KURSUS -->
+        <div class="enroll-course-detail">
+
+            <div class="enroll-detail-group">
+                <p>Nama Kursus</p>
+                <h4 id="enrollCourseName">-</h4>
+            </div>
+
+            <div class="enroll-detail-group">
+                <p>Deskripsi</p>
+                <p id="enrollCourseDescription" class="enroll-description">-</p>
+            </div>
+
+            <div class="enroll-detail-group enroll-price-group">
+                <p>Harga Pendaftaran</p>
+                <h4 id="enrollCoursePrice">-</h4>
+            </div>
+
+        </div>
+
+        <p id="enrollMessage" class="message enroll-message">
+            Apakah kamu yakin ingin mendaftar kursus ini?
+        </p>
+
+        <div class="modal-actions enroll-actions">
+
+            <button
+                type="button"
+                id="confirmEnrollButton"
+                class="btn-confirm-enroll"
+                onclick="confirmEnrollCourse()">
+                Ya, Daftar
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="hideEnrollConfirmation()">
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- POPUP KONFIRMASI HAPUS PENDAFTARAN -->
+<div id="deleteEnrollmentConfirmContainer" class="modal-overlay hidden">
+
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+
+        <h3 style="margin-bottom:12px; color:#172b4d;">
+            Konfirmasi Penghapusan
+        </h3>
+
+        <p id="deleteEnrollmentMessage"
+           class="message"
+           style="font-size:14px; line-height:1.6; color:#778198; text-align:center;">
+
+            Apakah kamu yakin ingin menghapus pendaftaran ini?
+
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                id="confirmDeleteEnrollmentButton"
+                onclick="confirmDeleteEnrollment()"
+                style="background:#ff8c82; color:#172b4d;">
+                Ya, Hapus
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="hideDeleteEnrollmentConfirmation()">
+                Batal
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- TABEL KATEGORI -->
+            <div class="table-container">
+
+                <table class="course-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Kursus</th>
+                            <th>Deskripsi</th>
+                            <th>Harga</th>
+                            <th>Mentor</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="courseTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Memuat data kursus...
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- TABEL MANAJEMEN PENDAFTARAN -->
+<div id="manageEnrollmentSection" class="hidden">
+
+    <div class="category-header" style="margin-top:30px;">
+        <div>
+            <h2>Manajemen Pendaftaran</h2>
+            <p class="subtitle">
+                Kelola pendaftaran pelanggan dan status pembayaran.
+            </p>
+        </div>
+    </div>
+
+    <div id="manageEnrollmentMessage" class="message"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Pendaftaran</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Nama Kursus</th>
+                    <th>Status</th>
+                    <th>Bukti Pembayaran</th>
+                    <th id="manageEnrollmentActionHeader">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="manageEnrollmentTableBody">
+                <tr>
+                    <td colspan="5">
+                        Memuat data pendaftaran...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+            <!-- TABEL PENDAFTARAN SAYA -->
+            <div id="myEnrollmentSection" class="hidden">
+
+                <div class="category-header" style="margin-top:30px;">
+                    <div>
+                        <h2>Pendaftaran Saya</h2>
+                        <p class="subtitle">
+                            Daftar kursus yang sudah kamu daftarkan.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="enrollmentMessage" class="message"></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pendaftaran</th>
+                                <th>Nama Kursus</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="enrollmentTableBody">
+                            <tr>
+                                <td colspan="4">
+                                    Memuat data pendaftaran...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <script>
+
+        const API_URL = "/api/v2";
+
+        let accessToken = sessionStorage.getItem("accessToken");
+        let currentUser = null;
+        let editingCourseId = null;
+        let pendingDeleteCourseId = null;
+        let pendingEnrollCourseId = null;
+
+
+        // Elemen HTML
+        const dashboardSection = document.getElementById("dashboardSection");
+        const logoutButton = document.getElementById("logoutButton");
+
+
+        // Mengambil pesan error dari API
+        function getErrorMessage(data, fallback) {
+            if (!data || !data.detail) {
+                return fallback;
+            }
+
+            if (typeof data.detail === "string") {
+                return data.detail;
+            }
+
+            return JSON.stringify(data.detail);
+        }
+
+
+        // Mengamankan teks sebelum dimasukkan ke HTML
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(character) {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[character];
+            });
+        }
+
+
+        // MENGAMBIL PROFIL PENGGUNA
+        async function loadProfile() {
+
+            const response = await fetch(`${API_URL}/auth/me`, {
+
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    getErrorMessage(data, "Gagal mengambil profil pengguna.")
+                );
+            }
+
+            currentUser = data;
+
+            showDashboard();
+
+        }
+
+
+        // MENAMPILKAN DASHBOARD
+        function showDashboard() {
+
+            dashboardSection.classList.remove("hidden");
+            logoutButton.classList.remove("hidden");
+
+            document.getElementById("welcomeName").textContent =
+                `Halo, ${currentUser.first_name || currentUser.username}!`;
+
+
+            let role = "Pet Owner";
+
+if (currentUser.is_superuser || currentUser.is_staff) {
+    role = "Admin";
+} else if (currentUser.is_mentor) {
+    role = "Mentor";
+} else if (currentUser.is_veterinarian) {
+    role = "Dokter Hewan";
+}
+
+document.getElementById("userRole").textContent = role;
+
+
+// Tombol tambah hanya untuk Admin, Dokter Hewan, dan Mentor
+const canManage =
+    currentUser.is_staff ||
+    currentUser.is_superuser ||
+    currentUser.is_veterinarian ||
+    currentUser.is_mentor;
+
+            const addButton = document.getElementById("addCourseButton");
+
+            if (canManage) {
+                addButton.classList.remove("hidden");
+            } else {
+                addButton.classList.add("hidden");
+            }
+
+            // TAMPILKAN PENDAFTARAN BERDASARKAN ROLE
+const enrollmentSection =
+    document.getElementById("myEnrollmentSection");
+
+const manageEnrollmentSection =
+    document.getElementById("manageEnrollmentSection");
+
+if (!canManage) {
+
+    enrollmentSection.classList.remove("hidden");
+    manageEnrollmentSection.classList.add("hidden");
+
+    loadMyEnrollments();
+
+} else {
+
+    enrollmentSection.classList.add("hidden");
+    manageEnrollmentSection.classList.remove("hidden");
+
+    loadManageEnrollments();
+
+}
+
+
+            // Memuat kategori
+            loadCourses();
+
+        }
+
+
+        // MEMUAT DAFTAR KATEGORI PEMBELAJARAN
+async function loadLearningCategories() {
+
+    const categorySelect = document.getElementById("courseCategory");
+
+    try {
+
+        const response = await fetch(`${API_URL}/learning-categories`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        });
+
+        const categories = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(categories, "Gagal memuat kategori pembelajaran.")
+            );
+        }
+
+        categorySelect.innerHTML =
+            '<option value="">Pilih Kategori Pembelajaran</option>';
+
+        categories.forEach(category => {
+
+            const option = document.createElement("option");
+
+            option.value = category.id;
+            option.textContent = category.name;
+
+            categorySelect.appendChild(option);
+
+        });
+
+    } catch (error) {
+
+        console.error("Gagal memuat kategori:", error);
+
+    }
+
+}
+
+// MEMUAT DAFTAR MENTOR / DOKTER HEWAN
+async function loadMentors() {
+
+    const mentorSelect = document.getElementById("courseTeacher");
+
+    try {
+
+        const response = await fetch(`${API_URL}/mentors`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        });
+
+        const mentors = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(mentors, "Gagal memuat daftar mentor.")
+            );
+        }
+
+        mentorSelect.innerHTML =
+            '<option value="">Pilih Mentor</option>';
+
+        mentors.forEach(mentor => {
+
+            const option = document.createElement("option");
+
+            option.value = mentor.id;
+            option.textContent = mentor.username;
+
+            mentorSelect.appendChild(option);
+
+        });
+
+    } catch (error) {
+
+        console.error("Gagal memuat mentor:", error);
+
+    }
+
+}
+
+        // MENAMPILKAN FORM TAMBAH
+        function showAddCourseForm() {
+
+            editingCourseId = null;
+
+            document.getElementById("courseForm").reset();
+
+            loadLearningCategories();
+            loadMentors();
+
+            document.getElementById("courseFormTitle").textContent =
+                "Tambah Kursus";
+
+            document.getElementById("formMessage").textContent = "";
+
+            document.getElementById("saveCourseButton").disabled = false;
+
+            document.getElementById("courseFormContainer")
+                .classList.remove("hidden");
+
+        }
+
+
+        // MENYEMBUNYIKAN FORM
+        function hideCourseForm() {
+
+            document.getElementById("courseFormContainer")
+                .classList.add("hidden");
+
+            document.getElementById("courseForm").reset();
+
+            document.getElementById("formMessage").textContent = "";
+
+            editingCourseId = null;
+
+            document.getElementById("saveCourseButton").disabled = false;
+
+        }
+
+
+        // MENGAMBIL DAN MENAMPILKAN DETAIL KATEGORI UNTUK EDIT
+        async function editCourse(courseId) {
+
+            try {
+
+                const response = await fetch(`${API_URL}/courses/${courseId}`, {
+
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+
+                });
+
+                const course = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        getErrorMessage(course, "Gagal mengambil data kategori.")
+                    );
+                }
+
+                editingCourseId = courseId;
+
+                document.getElementById("courseFormTitle").textContent =
+                    "Edit Kursus";
+
+                document.getElementById("courseName").value =
+                    course.name || "";
+
+                document.getElementById("courseDescription").value =
+                    course.description || "";
+
+                document.getElementById("coursePrice").value =
+                    course.price ?? 0;
+
+                await loadLearningCategories();
+                await loadMentors();
+
+                document.getElementById("courseCategory").value =
+                    course.category_id ?? "";
+
+                document.getElementById("courseTeacher").value =
+                    course.teacher?.id ?? "";
+
+                document.getElementById("formMessage").textContent = "";
+
+                document.getElementById("courseFormContainer")
+                    .classList.remove("hidden");
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        
+// MENAMPILKAN MODAL KONFIRMASI ENROLL
+async function enrollCourse(courseId) {
+
+    try {
+
+        const response = await fetch(`${API_URL}/courses/${courseId}`, {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+
+        });
+
+        const course = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(course, "Gagal mengambil detail kategori.")
+            );
+        }
+
+        // MENAMPILKAN DETAIL KATEGORI
+        document.getElementById("enrollCourseName").textContent =
+            course.name || "-";
+
+        document.getElementById("enrollCourseDescription").textContent =
+            course.description || "Tidak ada deskripsi.";
+
+        document.getElementById("enrollCoursePrice").textContent =
+            "Rp " + Number(course.price || 0).toLocaleString("id-ID");
+
+        pendingEnrollCourseId = courseId;
+
+        const message = document.getElementById("enrollMessage");
+        const confirmButton = document.getElementById("confirmEnrollButton");
+
+        message.style.color = "#778198";
+        message.textContent =
+            "Apakah kamu yakin ingin mendaftar kursus ini?";
+
+        confirmButton.textContent = "Ya, Daftar";
+        confirmButton.disabled = false;
+        confirmButton.onclick = confirmEnrollCourse;
+
+        document.getElementById("enrollConfirmContainer")
+            .classList.remove("hidden");
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// MENUTUP MODAL ENROLL
+function hideEnrollConfirmation() {
+
+    document.getElementById("enrollConfirmContainer")
+        .classList.add("hidden");
+
+    pendingEnrollCourseId = null;
+
+}
+
+
+// MEMPROSES PENDAFTARAN ENROLL
+async function confirmEnrollCourse() {
+
+    if (pendingEnrollCourseId === null) {
+        return;
+    }
+
+    const confirmButton = document.getElementById("confirmEnrollButton");
+    const message = document.getElementById("enrollMessage");
+
+    confirmButton.disabled = true;
+
+    message.style.color = "#778198";
+    message.textContent = "Sedang memproses pendaftaran...";
+
+    try {
+
+        const response = await fetch(`${API_URL}/enrollments`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${accessToken}`
+            },
+
+            body: JSON.stringify({
+                course_id: pendingEnrollCourseId
+            })
+
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal mendaftar kursus.")
+            );
+        }
+
+        message.style.color = "green";
+        message.textContent =
+            "Pendaftaran berhasil! Status: " + data.status;
+
+        pendingEnrollCourseId = null;
+
+        confirmButton.textContent = "Tutup";
+        confirmButton.disabled = false;
+        confirmButton.onclick = hideEnrollConfirmation;
+
+    } catch (error) {
+
+        message.style.color = "#d65d55";
+        message.textContent = error.message;
+
+        confirmButton.disabled = false;
+
+    }
+
+}
+
+        // MEMUAT DAFTAR PENDAFTARAN PET OWNER
+async function loadMyEnrollments() {
+
+    const tbody = document.getElementById("enrollmentTableBody");
+    const message = document.getElementById("enrollmentMessage");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="3" style="padding:15px;">
+                Memuat data pendaftaran...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch(`${API_URL}/enrollments`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal mengambil data pendaftaran.")
+            );
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" style="text-align:center; padding:15px;">
+                        Belum ada pendaftaran.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tbody.innerHTML = data.map(enrollment => `
+    <tr>
+        <td>${enrollment.id}</td>
+        <td>${escapeHTML(enrollment.course_name || "-")}</td>
+
+        <td>
+            ${
+                enrollment.status === "paid"
+                    ? "Lunas"
+                    : enrollment.status === "waiting_confirmation"
+                    ? "Menunggu Konfirmasi"
+                        : enrollment.status === "pending"
+                        ? "Menunggu Pembayaran"
+                        : escapeHTML(enrollment.status || "-")
+            }
+        </td>
+
+<td>
+    ${
+        enrollment.status === "pending"
+            ? `
+                <input
+                    type="file"
+                    id="paymentProof-${enrollment.id}"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    style="max-width:180px;"
+                >
+
+                <button
+                    type="button"
+                    onclick="uploadPaymentProof(${enrollment.id})">
+                    Upload Bukti
+                </button>
+            `
+            : enrollment.status === "waiting_confirmation"
+                ? "Bukti sedang diperiksa"
+                : ""
+    }
+</td>
+    </tr>
+`).join("");
+
+    } catch (error) {
+
+        message.style.color = "#d65d55";
+        message.textContent = error.message;
+
+    }
+}
+
+        // UPLOAD BUKTI PEMBAYARAN
+async function uploadPaymentProof(enrollmentId) {
+
+    const fileInput = document.getElementById(
+        `paymentProof-${enrollmentId}`
+    );
+
+    const message = document.getElementById("enrollmentMessage");
+
+    if (!fileInput.files || fileInput.files.length === 0) {
+        message.style.color = "#d65d55";
+        message.textContent = "Pilih file bukti pembayaran terlebih dahulu.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/enrollments/${enrollmentId}/payment-proof`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal mengunggah bukti pembayaran.")
+            );
+        }
+
+        message.style.color = "green";
+        message.textContent = data.message;
+
+        await loadMyEnrollments();
+
+    } catch (error) {
+
+        message.style.color = "#d65d55";
+        message.textContent = error.message;
+
+    }
+}
+
+        // MEMUAT DAFTAR PENDAFTARAN UNTUK ADMIN DAN DOKTER
+    async function loadManageEnrollments() {
+
+    const tbody = document.getElementById("manageEnrollmentTableBody");
+    const message = document.getElementById("manageEnrollmentMessage");
+
+    const isAdmin =
+        currentUser.is_staff || currentUser.is_superuser;
+
+    const actionHeader = document.getElementById("manageEnrollmentActionHeader");
+
+    if (actionHeader) {
+        actionHeader.style.display = isAdmin ? "" : "none";
+    }
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="${isAdmin ? 6 : 5}" style="text-align:center; padding:15px;">
+                Memuat data pendaftaran...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch(`${API_URL}/enrollments`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal mengambil data pendaftaran.")
+            );
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="${isAdmin ? 6 : 5}" style="text-align:center; padding:15px;">
+                        Belum ada pendaftaran.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tbody.innerHTML = data.map(enrollment => {
+
+                        const statusLabel =
+                enrollment.status === "paid"
+                    ? "Lunas"
+                    : enrollment.status === "waiting_confirmation"
+                        ? "Menunggu Konfirmasi"
+                        : enrollment.status === "pending"
+                            ? "Menunggu Pembayaran"
+                            : escapeHTML(enrollment.status || "-");
+
+            const isAdmin =
+    currentUser.is_staff || currentUser.is_superuser;
+
+
+// KOLOM BUKTI PEMBAYARAN
+const paymentProof = enrollment.payment_proof
+    ? `
+        <a
+            href="#"
+            class="btn-edit payment-proof-link"
+            data-enrollment-id="${Number(enrollment.id)}"
+            style="text-decoration:none;">
+            Lihat Bukti
+        </a>
+    `
+    : "Belum tersedia";
+
+// KOLOM AKSI
+const actionButton = isAdmin
+    ? `
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+
+            ${
+                enrollment.status === "waiting_confirmation" &&
+                enrollment.payment_proof
+                    ? `
+                        <button
+                            type="button"
+                            class="btn-edit"
+                            onclick="updateEnrollmentStatus(${Number(enrollment.id)}, 'paid')">
+                            Konfirmasi Pembayaran
+                        </button>
+                    `
+                    : enrollment.status === "pending"
+                        ? "Menunggu Upload Bukti"
+                        : enrollment.status === "paid"
+                            ? "Selesai"
+                            : ""
+            }
+
+            <button
+                type="button"
+                class="btn-delete"
+                onclick="deleteEnrollment(${Number(enrollment.id)})">
+                Hapus
+            </button>
+
+        </div>
+    `
+    : "-";
+
+            return `
+    <tr>
+        <td>${enrollment.id}</td>
+        <td>${escapeHTML(enrollment.student_name || "-")}</td>
+        <td>${escapeHTML(enrollment.course_name || "-")}</td>
+        <td>${statusLabel}</td>
+        <td>${paymentProof}</td>
+        ${isAdmin ? `<td>${actionButton}</td>` : ""}
+        </tr>
+`;
+
+        }).join("");
+
+        // Membuka bukti pembayaran menggunakan JWT
+        document.querySelectorAll(".payment-proof-link").forEach(link => {
+
+            link.addEventListener("click", async function(event) {
+                event.preventDefault();
+
+                const enrollmentId = this.dataset.enrollmentId;
+
+                const newTab = window.open("about:blank", "_blank");
+
+                if (!newTab) {
+                    alert("Izinkan pop-up pada browser untuk membuka bukti pembayaran.");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(
+                        `/api/v2/enrollments/${enrollmentId}/payment-proof`,
+                        {
+                            headers: {
+                                "Authorization": `Bearer ${accessToken}`
+                            }
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Tidak dapat membuka bukti pembayaran.");
+                    }
+
+                    const blob = await response.blob();
+                    const fileUrl = URL.createObjectURL(blob);
+
+                    newTab.location.href = fileUrl;
+
+                    setTimeout(() => {
+                        URL.revokeObjectURL(fileUrl);
+                    }, 60000);
+
+                } catch (error) {
+                    newTab.close();
+                    alert(error.message);
+                }
+            });
+
+        });
+
+    } catch (error) {
+
+        message.style.color = "#d65d55";
+        message.textContent = error.message;
+
+    }
+}
+
+// MENGUBAH STATUS PENDAFTARAN
+async function updateEnrollmentStatus(enrollmentId, newStatus) {
+
+    const message = document.getElementById("manageEnrollmentMessage");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/enrollments/${enrollmentId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${accessToken}`
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal mengubah status pendaftaran.")
+            );
+        }
+
+        message.style.color = "#2e8b57";
+        message.textContent = "Status pembayaran berhasil diperbarui.";
+
+        loadManageEnrollments();
+
+    } catch (error) {
+
+        message.style.color = "#d65d55";
+        message.textContent = error.message;
+
+    }
+}
+
+
+// MENYIMPAN ID PENDAFTARAN YANG AKAN DIHAPUS
+let pendingDeleteEnrollmentId = null;
+
+
+// MENAMPILKAN MODAL KONFIRMASI HAPUS
+function showDeleteEnrollmentConfirmation(enrollmentId) {
+
+    pendingDeleteEnrollmentId = enrollmentId;
+
+    const container = document.getElementById(
+        "deleteEnrollmentConfirmContainer"
+    );
+
+    const message = document.getElementById(
+        "deleteEnrollmentMessage"
+    );
+
+    const confirmButton = document.getElementById(
+        "confirmDeleteEnrollmentButton"
+    );
+
+    message.style.color = "#778198";
+    message.textContent =
+        "Apakah kamu yakin ingin menghapus pendaftaran ini?";
+
+    confirmButton.textContent = "Ya, Hapus";
+    confirmButton.disabled = false;
+    confirmButton.onclick = confirmDeleteEnrollment;
+
+    container.classList.remove("hidden");
+}
+
+
+// MENUTUP MODAL KONFIRMASI HAPUS
+function hideDeleteEnrollmentConfirmation() {
+
+    document.getElementById(
+        "deleteEnrollmentConfirmContainer"
+    ).classList.add("hidden");
+
+    pendingDeleteEnrollmentId = null;
+}
+
+
+// MEMBUKA MODAL PENGHAPUSAN PENDAFTARAN
+function deleteEnrollment(enrollmentId) {
+
+    showDeleteEnrollmentConfirmation(enrollmentId);
+
+}
+
+
+// MEMPROSES PENGHAPUSAN PENDAFTARAN
+async function confirmDeleteEnrollment() {
+
+    if (pendingDeleteEnrollmentId === null) {
+        return;
+    }
+
+    const enrollmentId = pendingDeleteEnrollmentId;
+
+    const message = document.getElementById(
+        "deleteEnrollmentMessage"
+    );
+
+    const confirmButton = document.getElementById(
+        "confirmDeleteEnrollmentButton"
+    );
+
+    confirmButton.disabled = true;
+    confirmButton.textContent = "Menghapus...";
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/enrollments/${enrollmentId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal menghapus pendaftaran.")
+            );
+        }
+
+        hideDeleteEnrollmentConfirmation();
+
+        const manageMessage = document.getElementById(
+            "manageEnrollmentMessage"
+        );
+
+        manageMessage.style.color = "#2e8b57";
+        manageMessage.textContent = "Pendaftaran berhasil dihapus.";
+
+        loadManageEnrollments();
+
+    } catch (error) {
+
+        message.style.color = "#d65d55";
+        message.textContent = error.message;
+
+        confirmButton.disabled = false;
+        confirmButton.textContent = "Ya, Hapus";
+
+    }
+}
+
+        // MEMUAT DAFTAR KATEGORI
+        async function loadCourses() {
+
+            const tbody = document.getElementById("courseTableBody");
+            const message = document.getElementById("courseMessage");
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" style="padding:15px;">
+                        Memuat data kategori...
+                    </td>
+                </tr>
+            `;
+
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch(`${API_URL}/courses?limit=50`, {
+
+                    method: "GET"
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        getErrorMessage(data, "Gagal mengambil data kategori.")
+                    );
+                }
+
+                const courses = Array.isArray(data)
+                    ? data
+                    : (data.items || []);
+
+
+                if (courses.length === 0) {
+
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" style="padding:15px;">
+                                Belum ada kursus.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+
+                }
+
+
+                tbody.innerHTML = courses.map(course => {
+
+                    const teacherName =
+                        course.teacher?.username || "-";
+
+                    const isAdmin =
+    currentUser.is_staff ||
+    currentUser.is_superuser;
+
+const isCourseManager =
+    currentUser.is_veterinarian ||
+    currentUser.is_mentor;
+
+console.log("DEBUG AKSES KURSUS:", {
+    userId: currentUser.id,
+    isMentor: currentUser.is_mentor,
+    teacher: course.teacher
+});
+
+const isOwner =
+    Number(course.teacher?.id) === Number(currentUser.id);
+
+const canManage =
+    isAdmin || (isCourseManager && isOwner);
+
+const actionButtons = canManage
+    ? `
+        <div class="action-buttons">
+            <button
+                class="btn-edit"
+                onclick="editCourse(${Number(course.id)})">
+                Edit
+            </button>
+
+            <button
+                class="btn-delete"
+                onclick="deleteCourse(${Number(course.id)})">
+                Hapus
+            </button>
+        </div>
+    `
+    : (isCourseManager
+        ? "-"
+        : `
+            <button
+                class="btn-edit"
+                onclick="enrollCourse(${Number(course.id)})">
+                Enroll
+            </button>
+        `);
+
+                    return `
+                        <tr>
+
+                            <td>${escapeHTML(course.id)}</td>
+
+                            <td>${escapeHTML(course.name)}</td>
+
+                            <td>${escapeHTML(course.description || "-")}</td>
+
+                            <td style="white-space: nowrap; min-width: 150px;">
+                               Rp&nbsp;${Number(course.price || 0).toLocaleString("id-ID")}
+                            </td>
+
+                            <td>${escapeHTML(teacherName)}</td>
+
+                            <td>${actionButtons}</td>
+
+                        </tr>
+                    `;
+
+                }).join("");
+
+
+            } catch (error) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="padding:15px; color:#d65d55;">
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+                message.style.color = "#d65d55";
+                message.textContent = "Data kategori gagal dimuat.";
+
+            }
+
+        }
+
+
+        // TAMBAH DAN EDIT KATEGORI
+        document.getElementById("courseForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const formMessage = document.getElementById("formMessage");
+                const saveButton = document.getElementById("saveCourseButton");
+
+                const name = document.getElementById("courseName").value.trim();
+
+                const description = document.getElementById("courseDescription")
+                    .value.trim();
+
+                const price = Number(
+                    document.getElementById("coursePrice").value
+                );
+                const categoryId = document.getElementById("courseCategory").value;
+                const teacherId = document.getElementById("courseTeacher").value;
+
+                if (
+                    !name || 
+                    !description || 
+                    !categoryId ||
+                    price < 0 || 
+                    !Number.isFinite(price)
+                ) {
+
+                    formMessage.style.color = "#d65d55";
+                    formMessage.textContent = "Periksa kembali data kategori.";
+
+                    return;
+
+                }
+
+                const isEditing = editingCourseId !== null;
+
+                const url = isEditing
+                    ? `${API_URL}/courses/${editingCourseId}`
+                    : `${API_URL}/courses`;
+
+                const method = isEditing ? "PUT" : "POST";
+
+                saveButton.disabled = true;
+
+                formMessage.style.color = "#778198";
+                formMessage.textContent = "Menyimpan kategori...";
+
+                try {
+
+                    const response = await fetch(url, {
+
+                        method: method,
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${accessToken}`
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            description: description,
+                            price: price,
+                            category_id: Number(categoryId),
+                            teacher_id: teacherId ? Number(teacherId) : null
+                        })
+
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            getErrorMessage(data, "Gagal menyimpan kategori.")
+                        );
+                    }
+
+                    formMessage.style.color = "green";
+
+                    formMessage.textContent = isEditing
+                        ? "Kategori berhasil diperbarui!"
+                        : "Kategori berhasil ditambahkan!";
+
+
+                    editingCourseId = null;
+
+                    await loadCourses();
+
+                    setTimeout(function() {
+
+                        hideCourseForm();
+
+                    }, 1000);
+
+
+                } catch (error) {
+
+                    formMessage.style.color = "#d65d55";
+                    formMessage.textContent = error.message;
+
+                } finally {
+
+                    saveButton.disabled = false;
+
+                }
+
+            });
+
+
+        
+// MENAMPILKAN POPUP KONFIRMASI HAPUS
+function deleteCourse(courseId) {
+
+    pendingDeleteCourseId = courseId;
+
+    document.getElementById("deleteMessage").textContent = "";
+
+    document.getElementById("confirmDeleteButton").disabled = false;
+
+    document.getElementById("deleteConfirmContainer")
+        .classList.remove("hidden");
+
+}
+
+
+// MENUTUP POPUP KONFIRMASI HAPUS
+function hideDeleteConfirmation() {
+
+    document.getElementById("deleteConfirmContainer")
+        .classList.add("hidden");
+
+    document.getElementById("deleteMessage").textContent = "";
+
+    pendingDeleteCourseId = null;
+
+}
+
+
+// MENJALANKAN PENGHAPUSAN KATEGORI
+async function confirmDeleteCourse() {
+
+    if (pendingDeleteCourseId === null) {
+        return;
+    }
+
+    const courseId = pendingDeleteCourseId;
+
+    const deleteButton = document.getElementById("confirmDeleteButton");
+    const deleteMessage = document.getElementById("deleteMessage");
+
+    deleteButton.disabled = true;
+
+    deleteMessage.style.color = "#778198";
+    deleteMessage.textContent = "Menghapus kategori...";
+
+    try {
+
+        const response = await fetch(`${API_URL}/courses/${courseId}`, {
+
+            method: "DELETE",
+
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal menghapus kategori.")
+            );
+        }
+
+        deleteMessage.style.color = "green";
+        deleteMessage.textContent = "Kategori berhasil dihapus!";
+
+        pendingDeleteCourseId = null;
+
+        await loadCourses();
+
+        setTimeout(function() {
+            hideDeleteConfirmation();
+        }, 1000);
+
+    } catch (error) {
+
+        deleteMessage.style.color = "#d65d55";
+        deleteMessage.textContent = error.message;
+
+        deleteButton.disabled = false;
+
+    }
+
+}
+
+        // LOGOUT
+function logout() {
+
+    accessToken = null;
+    sessionStorage.removeItem("accessToken");
+
+    currentUser = null;
+    editingCourseId = null;
+
+    window.location.href = "/login/";
+
+}
+
+        // MEMULIHKAN SESI LOGIN
+async function restoreSession() {
+
+    if (!accessToken) {
+        window.location.replace("/login/");
+        return;
+    }
+
+    try {
+
+        await loadProfile();
+
+    } catch (error) {
+
+        accessToken = null;
+        currentUser = null;
+
+        sessionStorage.removeItem("accessToken");
+
+        window.location.replace("/login/");
+
+    }
+
+}
+
+
+// MENJALANKAN PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
+restoreSession();
+
+    </script>
+
+</body>
+</html>

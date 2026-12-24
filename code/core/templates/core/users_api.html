@@ -1,0 +1,1720 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen User - MeowCare Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.1px;
+    background: linear-gradient(180deg, #071024 0%, #071827 40%, #0b1728 100%);
+    color: #efefef;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+p, label, button, select, input, th, td {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.navbar {
+    background: rgba(10, 25, 45, 0.96);
+    color: #fff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(139, 163, 190, 0.15);
+    box-shadow: 0 8px 25px rgba(0,0,0,.18);
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    color: #e99568;
+}
+
+.login-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 75px auto;
+    background: linear-gradient(135deg, #10203b, #192b44 70%, #382b32);
+    padding: 35px;
+    border: 1px solid rgba(139,163,190,.18);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.login-container h2,
+.welcome h2 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aebed0;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #dce6f1;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(139,163,190,.25);
+    border-radius: 10px;
+    font-size: 14px;
+    background: rgba(7,16,36,.75);
+    color: #f1f5f9;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #d98b5b;
+    box-shadow: 0 0 0 3px rgba(217,139,91,.12);
+}
+
+input::placeholder {
+    color: #8293a8;
+}
+
+select option {
+    background: #10203b;
+    color: #fff;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 12px 18px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-login,
+.btn-add {
+    background: linear-gradient(110deg, #17618b, #b96745);
+    color: #fff;
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #c4d3e5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.dashboard {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.welcome {
+    background: linear-gradient(135deg, rgba(16,32,59,.97), rgba(25,43,68,.95) 70%, rgba(91,55,48,.25));
+    padding: 28px;
+    border: 1px solid rgba(139,163,190,.18);
+    border-radius: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+}
+
+.role {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    background: rgba(217,139,91,.15);
+    color: #f0ad7c;
+    border: 1px solid rgba(217,139,91,.2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.btn-logout {
+    background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(23, 97, 139, .3);
+}
+
+.btn-logout:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, .65),
+        0 12px 22px rgba(0, 0, 0, .28);
+}
+
+.btn-logout:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+.menu-navigation {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(139,163,190,.18);
+    flex-wrap: wrap;
+}
+
+.menu-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    color: #c3d0df;
+    background: rgba(148,163,184,.10);
+    border: 1px solid rgba(148,163,184,.12);
+    transition: all .25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(217,139,91,.13);
+    color: #ffc397;
+    border-color: rgba(217,139,91,.25);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, .3);
+}
+
+.menu-link.active {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 5px 18px rgba(23,97,139,.2);
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.category-header h2 {
+    color: #fff;
+    font-size: 24px;
+}
+
+.category-header .subtitle {
+    margin: 8px 0 0;
+}
+
+.btn-add {
+    background: linear-gradient(110deg, #17618b, #b96745);
+    color: white;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.25s ease;
+}
+
+.table-container {
+    overflow-x: auto;
+    background: linear-gradient(135deg, rgba(16,32,59,.97), rgba(25,43,68,.95) 70%, rgba(91,55,48,.25));
+    border: 1px solid rgba(139,163,190,.18);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th,
+td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(139,163,190,.13);
+    font-size: 13px;
+}
+
+th {
+    background: rgba(7,16,36,.55);
+    color: #e8edf5;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+td {
+    color: #cbd7e5;
+}
+
+tbody tr {
+    transition: background .2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(217, 139, 91, 0.07);
+}
+
+.btn-edit {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: #fff;
+    margin-right: 5px;
+    font-weight: 600;
+}
+
+.btn-delete {
+    background: linear-gradient(110deg, #a74343, #b96745);
+    color: white;
+    border: none;
+    margin-right: 5px;
+    font-weight: 600;
+}
+
+.btn-delete:hover {
+    background: linear-gradient(110deg, #a74343, #b96745);
+    filter: brightness(1.12);
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,9,22,.78);
+    backdrop-filter: blur(7px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #10203b, #192b44 70%, #382b32);
+    border: 1px solid rgba(125,170,205,.18);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.48);
+}
+
+.modal-box h3 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+.btn-cancel {
+    background: rgba(148,163,184,.15);
+    color: #d8e5f2;
+    border: 1px solid rgba(148,163,184,.2);
+}
+
+.access-denied {
+    background: rgba(185,103,69,.12);
+    color: #ffc397;
+    border: 1px solid rgba(185,103,69,.22);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .dashboard {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .login-container {
+        margin: 40px auto;
+        padding: 25px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .category-header {
+        align-items: stretch;
+    }
+}
+        
+        /* POPUP KONFIRMASI HAPUS USER */
+#deleteUserConfirmContainer .modal-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #10203b, #192b44 70%, #382b32) !important;
+    border: 1px solid rgba(125,170,205,.18);
+    border-radius: 30px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.48);
+    padding: 32px;
+}
+
+#deleteUserConfirmContainer .modal-box h3 {
+    position: relative;
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 15px !important;
+}
+
+#deleteUserConfirmContainer .modal-box p {
+    position: relative;
+    color: #b8c7d9 !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#deleteUserConfirmContainer .modal-actions {
+    position: relative;
+    margin-top: 25px;
+}
+
+#deleteUserConfirmContainer #confirmDeleteUserButton {
+    background: linear-gradient(110deg, #17618b, #b96745) !important;
+    color: white !important;
+    border: none;
+    border-radius: 30px;
+    font-weight: 800;
+}
+
+#deleteUserConfirmContainer .btn-cancel {
+    background: rgba(148,163,184,.15) !important;
+    color: #d8e5f2 !important;
+    border: 1px solid rgba(148,163,184,.2);
+    border-radius: 30px;
+}
+
+#deleteUserConfirmContainer .btn-cancel:hover {
+    background: rgba(148,163,184,.25) !important;
+}
+
+
+/* MEMBERI JARAK ANTAR BAGIAN DASHBOARD */
+#myProfileSection {
+    margin-bottom: 35px;
+}
+
+#myProfileSection .modal-box {
+    margin-bottom: 30px !important;
+    padding: 30px;
+}
+
+/* JARAK FORM PROFIL DAN GANTI PASSWORD */
+#profileForm,
+#passwordForm {
+    margin-top: 12px;
+}
+
+#passwordForm {
+    padding-top: 5px;
+}
+
+/* JARAK AREA TABEL USER */
+#userTableSection {
+    margin-top: 35px;
+    padding: 28px;
+}
+
+/* MERAPIKAN TABEL */
+#userTableSection table {
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 900px;
+}
+
+#userTableSection th,
+#userTableSection td {
+    padding: 17px 16px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+#userTableSection th {
+    white-space: nowrap;
+}
+
+#userTableSection td:last-child {
+    white-space: nowrap;
+}
+
+/* JARAK TOMBOL AKSI */
+#userTableSection .btn-edit,
+#userTableSection .btn-delete {
+    margin: 3px;
+    padding: 9px 15px;
+}
+
+/* JARAK DI LAYAR KECIL */
+@media (max-width: 600px) {
+    #myProfileSection {
+        margin-bottom: 25px;
+    }
+
+    #userTableSection {
+        margin-top: 25px;
+        padding: 18px;
+    }
+}
+
+/* MENYAMAKAN UKURAN TOMBOL SIMPAN DAN BATAL */
+#userFormContainer .modal-actions button {
+    flex: 1;
+    width: auto;
+    padding: 12px 18px;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+
+/* ANIMASI DAN EFEK INTERAKSI TOMBOL */
+button {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        filter .25s ease,
+        background-color .25s ease,
+        border-color .25s ease;
+    transform: translateY(0);
+}
+
+/* HOVER TOMBOL UTAMA */
+.btn-login:hover,
+.btn-add:hover,
+.btn-edit:hover,
+#deleteUserConfirmContainer #confirmDeleteUserButton:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, .65),
+        0 12px 22px rgba(0, 0, 0, .28);
+}
+
+/* HOVER TOMBOL BATAL, HAPUS, DAN LOGOUT */
+.btn-cancel:hover,
+.btn-delete:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .22);
+}
+
+/* EFEK SAAT TOMBOL DITEKAN */
+button:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+/* NONAKTIFKAN ANIMASI PADA TOMBOL DISABLED */
+button:disabled {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- KERANGKA HALAMAN AKAN DILANJUTKAN -->
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="brand">
+        MeowCare <span>Hub</span>
+    </div>
+
+    <button
+        id="logoutButton"
+        class="btn-logout hidden"
+        onclick="logout()">
+
+        Logout
+
+    </button>
+
+</nav>
+
+
+<!-- DASHBOARD -->
+<section id="dashboardSection" class="dashboard hidden">
+
+    <!-- INFORMASI PENGGUNA -->
+    <div class="welcome">
+
+        <h2 id="welcomeName">Halo!</h2>
+
+        <p>
+            Selamat datang kembali di MeowCare Hub.
+        </p>
+
+        <span id="userRole" class="role"></span>
+
+    </div>
+
+
+    <!-- NAVIGASI MENU -->
+    <div class="menu-navigation">
+
+        <a href="/courses-api/" class="menu-link">
+            Kursus
+        </a>
+
+        <a href="/contents-api/" class="menu-link">
+            Modul Pembelajaran
+        </a>
+
+        <a href="/comment-api/" class="menu-link">
+            Ruang Diskusi
+        </a>
+
+        <a href="/users-api/" class="menu-link active">
+            Manajemen User
+        </a>
+
+    </div>
+
+
+    <!-- HEADER MANAJEMEN USER -->
+    <div class="category-header">
+
+        <div>
+
+            <h2>Manajemen User</h2>
+
+            <p class="subtitle">
+                Kelola akun Admin, Dokter Hewan, dan Pet Owner
+                di MeowCare Hub.
+            </p>
+
+        </div>
+
+        <button
+            id="addUserButton"
+            class="btn-add hidden"
+            onclick="showAddUserForm()">
+
+            + Tambah User
+
+        </button>
+
+    </div>
+
+
+    <!-- PESAN INFORMASI -->
+    <div id="userMessage" class="message"></div>
+
+    <!-- PROFIL SAYA -->
+    <div id="myProfileSection" class="hidden">
+
+        <div class="category-header">
+            <div>
+                <h2>Profil Saya</h2>
+                <p class="subtitle">
+                    Lihat dan ubah informasi akun pribadi.
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-box" style="max-width:600px; margin-bottom:25px;">
+
+            <form id="profileForm">
+
+                <div class="form-group">
+                    <label for="profileUsername">Username</label>
+                    <input type="text" id="profileUsername" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail">
+                </div>
+
+                <div class="form-group">
+                    <label for="profileFirstName">Nama Depan</label>
+                    <input type="text" id="profileFirstName">
+                </div>
+
+                <div class="form-group">
+                    <label for="profileLastName">Nama Belakang</label>
+                    <input type="text" id="profileLastName">
+                </div>
+
+                <button type="submit" class="btn-add">
+                    Simpan Perubahan Profil
+                </button>
+
+            </form>
+
+            <p id="profileMessage" class="message"></p>
+
+        </div>
+
+        <div class="category-header">
+            <div>
+                <h2>Ganti Password</h2>
+                <p class="subtitle">
+                    Gunakan password lama untuk mengatur password baru.
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-box" style="max-width:600px;">
+
+            <form id="passwordForm">
+
+                <div class="form-group">
+                    <label for="oldPassword">Password Lama</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Password Baru</label>
+                    <input type="password" id="newPassword" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmNewPassword">Konfirmasi Password Baru</label>
+                    <input type="password" id="confirmNewPassword" minlength="8" required>
+                </div>
+
+                <button type="submit" class="btn-add">
+                    Simpan Password Baru
+                </button>
+
+            </form>
+
+            <p id="passwordMessage" class="message"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- AREA TABEL USER -->
+    <div id="userTableSection" class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Nama Depan</th>
+                    <th>Nama Belakang</th>
+                    <th>Role</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="userTableBody">
+
+                <tr>
+                    <td colspan="7">
+                        Memuat data pengguna...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- AREA AKSES DITOLAK -->
+    <div id="accessDenied" class="access-denied hidden">
+
+        <strong>Akses Ditolak!</strong>
+
+        <p>
+            Halaman Manajemen User hanya dapat diakses oleh Admin.
+            Silakan hubungi Admin jika kamu membutuhkan pengelolaan akun.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MODAL FORM TAMBAH / EDIT USER -->
+<div id="userFormContainer" class="modal-overlay hidden">
+
+    <div class="modal-box">
+
+        <h3 id="userFormTitle">
+            Tambah Pengguna
+        </h3>
+
+        <form id="userForm">
+
+            <div class="form-group">
+
+                <label for="userUsername">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="userUsername"
+                    placeholder="Masukkan username"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="userEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="userEmail"
+                    placeholder="contoh@email.com">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="userFirstName">
+                    Nama Depan
+                </label>
+
+                <input
+                    type="text"
+                    id="userFirstName"
+                    placeholder="Masukkan nama depan">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="userLastName">
+                    Nama Belakang
+                </label>
+
+                <input
+                    type="text"
+                    id="userLastName"
+                    placeholder="Masukkan nama belakang">
+
+            </div>
+
+
+            <div class="form-group" id="userPasswordGroup">
+
+                <label for="userPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="userPassword"
+                    placeholder="Masukkan password">
+
+                <small id="passwordHint">
+                    Password wajib diisi untuk pengguna baru.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="userRoleSelect">
+                    Role Pengguna
+                </label>
+
+                <select id="userRoleSelect" required>
+
+                    <option value="Pet Owner">
+                        Pet Owner
+                    </option>
+
+                    <option value="Dokter Hewan">
+                        Dokter Hewan
+                    </option>
+
+                    <option value="Admin">
+                        Admin
+                    </option>
+
+                    <option value="Mentor">
+                        Mentor
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="submit"
+                    id="saveUserButton"
+                    class="btn-login">
+
+                    Simpan Pengguna
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    onclick="hideUserForm()">
+
+                    Batal
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="userFormMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+
+<!-- POPUP KONFIRMASI HAPUS USER -->
+<div id="deleteUserConfirmContainer" class="modal-overlay hidden">
+
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+
+        <h3 style="margin-bottom:12px;">
+            Konfirmasi Hapus Pengguna
+        </h3>
+
+        <p style="font-size:14px; line-height:1.6; color:#778198;">
+            Apakah kamu yakin ingin menghapus pengguna ini?
+            Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                id="confirmDeleteUserButton"
+                class="btn-delete"
+                onclick="confirmDeleteUser()">
+
+                Ya, Hapus
+
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                onclick="hideDeleteUserConfirmation()">
+
+                Batal
+
+            </button>
+
+        </div>
+
+        <p id="deleteUserMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // KONFIGURASI API
+    const API_URL = "/api/v2";
+
+    let accessToken = sessionStorage.getItem("accessToken");
+    let currentUser = null;
+
+    let editingUserId = null;
+    let pendingDeleteUserId = null;
+
+
+    // ELEMEN HTML
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutButton = document.getElementById("logoutButton");
+
+
+    // MENGAMBIL PESAN ERROR API
+    function getErrorMessage(data, fallback) {
+
+        if (!data || !data.detail) {
+            return fallback;
+        }
+
+        if (typeof data.detail === "string") {
+            return data.detail;
+        }
+
+        return JSON.stringify(data.detail);
+
+    }
+
+
+    // MENGAMANKAN TEKS HTML
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+
+        });
+
+    }
+
+
+    // MENGAMBIL PROFIL PENGGUNA
+    async function loadProfile() {
+
+        const response = await fetch(`${API_URL}/auth/me`, {
+
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                getErrorMessage(data, "Gagal mengambil profil pengguna.")
+            );
+        }
+
+        currentUser = data;
+
+        showDashboard();
+
+    }
+
+
+    // MENGISI FORM PROFIL
+    function fillProfileForm() {
+
+        document.getElementById("profileUsername").value =
+            currentUser.username || "";
+
+        document.getElementById("profileEmail").value =
+            currentUser.email || "";
+
+        document.getElementById("profileFirstName").value =
+            currentUser.first_name || "";
+
+        document.getElementById("profileLastName").value =
+            currentUser.last_name || "";
+
+    }
+
+
+    // MENYIMPAN PERUBAHAN PROFIL
+    document.getElementById("profileForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const message = document.getElementById("profileMessage");
+
+        const data = {
+            username: document.getElementById("profileUsername").value.trim(),
+            email: document.getElementById("profileEmail").value.trim(),
+            first_name: document.getElementById("profileFirstName").value.trim(),
+            last_name: document.getElementById("profileLastName").value.trim()
+        };
+
+        try {
+
+            const response = await fetch(`${API_URL}/auth/me`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${accessToken}`
+                },
+                body: JSON.stringify(data)
+            });
+
+
+    // MENYIMPAN PASSWORD BARU
+    document.getElementById("passwordForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const message = document.getElementById("passwordMessage");
+
+        const oldPassword =
+            document.getElementById("oldPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmNewPassword").value;
+
+        if (newPassword !== confirmPassword) {
+
+            message.style.color = "#d65d55";
+            message.textContent = "Konfirmasi password baru tidak cocok.";
+
+            return;
+        }
+
+        try {
+
+            const response = await fetch(`${API_URL}/auth/change-password`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${accessToken}`
+                },
+                body: JSON.stringify({
+                    old_password: oldPassword,
+                    new_password: newPassword
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(getErrorMessage(result, "Gagal mengubah password."));
+            }
+
+            message.style.color = "#2e8b57";
+            message.textContent = "Password berhasil diubah.";
+
+            document.getElementById("passwordForm").reset();
+
+        } catch (error) {
+
+            message.style.color = "#d65d55";
+            message.textContent = error.message;
+
+        }
+
+    });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(getErrorMessage(result, "Gagal memperbarui profil."));
+            }
+
+            currentUser = result;
+
+            fillProfileForm();
+
+            document.getElementById("welcomeName").textContent =
+                `Halo, ${currentUser.first_name || currentUser.username}!`;
+
+            message.style.color = "#2e8b57";
+            message.textContent = "Profil berhasil diperbarui.";
+
+        } catch (error) {
+
+            message.style.color = "#d65d55";
+            message.textContent = error.message;
+
+        }
+
+    });
+
+
+    // MENAMPILKAN DASHBOARD
+    function showDashboard() {
+
+    
+    dashboardSection.classList.remove("hidden");
+    logoutButton.classList.remove("hidden");
+
+    document.getElementById("welcomeName").textContent =
+        `Halo, ${currentUser.first_name || currentUser.username}!`;
+
+    let role = "Pet Owner";
+
+    if (currentUser.is_superuser || currentUser.is_staff) {
+        role = "Admin";
+    } else if (currentUser.is_veterinarian) {
+        role = "Dokter Hewan";
+    }
+
+    document.getElementById("userRole").textContent = role;
+
+    // SEMUA ROLE DAPAT MELIHAT PROFIL SENDIRI
+    document.getElementById("myProfileSection").classList.remove("hidden");
+
+    document.getElementById("accessDenied").classList.add("hidden");
+
+    fillProfileForm();
+
+    // KHUSUS ADMIN: TAMPILKAN MANAJEMEN USER
+    if (currentUser.is_superuser || currentUser.is_staff) {
+
+        document.getElementById("userTableSection").classList.remove("hidden");
+        document.getElementById("addUserButton").classList.remove("hidden");
+
+        loadUsers();
+
+    } else {
+
+        // DOKTER HEWAN DAN PET OWNER TIDAK MENGELOLA USER LAIN
+        document.getElementById("userTableSection").classList.add("hidden");
+        document.getElementById("addUserButton").classList.add("hidden");
+
+    }
+}
+
+
+    // MEMUAT DAFTAR PENGGUNA
+    async function loadUsers() {
+
+        const tableBody = document.getElementById("userTableBody");
+        const userMessage = document.getElementById("userMessage");
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7">Memuat data pengguna...</td>
+            </tr>
+        `;
+
+        try {
+
+            const response = await fetch(`${API_URL}/users`, {
+
+                method: "GET",
+
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    getErrorMessage(data, "Gagal mengambil daftar pengguna.")
+                );
+            }
+
+            if (!Array.isArray(data) || data.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7">Belum ada data pengguna.</td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+            tableBody.innerHTML = data.map(user => `
+
+                <tr>
+
+                    <td>${user.id}</td>
+
+                    <td>${escapeHTML(user.username)}</td>
+
+                    <td>${escapeHTML(user.email)}</td>
+
+                    <td>${escapeHTML(user.first_name)}</td>
+
+                    <td>${escapeHTML(user.last_name)}</td>
+
+                    <td>${escapeHTML(user.role)}</td>
+
+                    <td>
+
+    ${
+    user.role === "Pet Owner"
+        ? `
+            <button
+                class="btn-delete"
+                onclick="showDeleteUserConfirmation(${user.id})">
+                Hapus
+            </button>
+          `
+        : `
+            <button
+                class="btn-edit"
+                onclick="editUser(${user.id})">
+                Edit
+            </button>
+
+            <button
+                class="btn-delete"
+                onclick="showDeleteUserConfirmation(${user.id})">
+                Hapus
+            </button>
+          `
+}
+
+</td>
+
+                </tr>
+
+            `).join("");
+
+            userMessage.style.color = "#25845a";
+            userMessage.textContent = `Berhasil memuat ${data.length} pengguna.`;
+
+        } catch (error) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7">Gagal memuat data pengguna.</td>
+                </tr>
+            `;
+
+            userMessage.style.color = "#d65d55";
+            userMessage.textContent = error.message;
+
+        }
+
+    }
+
+
+    // MENAMPILKAN FORM TAMBAH USER
+    function showAddUserForm() {
+
+        editingUserId = null;
+
+        document.getElementById("userForm").reset();
+
+        document.getElementById("userFormTitle").textContent =
+            "Tambah Pengguna";
+
+        document.getElementById("userPassword").required = true;
+
+        document.getElementById("userPasswordGroup")
+            .classList.remove("hidden");
+
+        document.getElementById("passwordHint").textContent =
+            "Password wajib diisi untuk pengguna baru.";
+
+        document.getElementById("saveUserButton").textContent =
+            "Simpan Pengguna";
+
+        document.getElementById("userFormMessage").textContent = "";
+
+        document.getElementById("userFormContainer")
+            .classList.remove("hidden");
+
+    }
+
+
+    // MENYEMBUNYIKAN FORM USER
+    function hideUserForm() {
+
+        document.getElementById("userFormContainer")
+            .classList.add("hidden");
+
+        document.getElementById("userForm").reset();
+
+        document.getElementById("userFormMessage").textContent = "";
+
+        document.getElementById("userPassword").required = false;
+        document.getElementById("userPasswordGroup")
+            .classList.remove("hidden");
+        editingUserId = null;
+
+    }
+
+
+    
+    // MENYIMPAN DAN MEMPERBARUI USER
+    document.getElementById("userForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById("userUsername").value.trim();
+            const email = document.getElementById("userEmail").value.trim();
+            const firstName = document.getElementById("userFirstName").value.trim();
+            const lastName = document.getElementById("userLastName").value.trim();
+            const password = document.getElementById("userPassword").value;
+            const role = document.getElementById("userRoleSelect").value;
+
+            const message = document.getElementById("userFormMessage");
+            const saveButton = document.getElementById("saveUserButton");
+
+            if (!username) {
+                message.style.color = "#d65d55";
+                message.textContent = "Username wajib diisi.";
+                return;
+            }
+
+            if (editingUserId === null && !password) {
+                message.style.color = "#d65d55";
+                message.textContent = "Password wajib diisi untuk pengguna baru.";
+                return;
+            }
+
+            const isEditing = editingUserId !== null;
+
+            const endpoint = isEditing
+                ? `${API_URL}/users/${editingUserId}`
+                : `${API_URL}/users`;
+
+            const requestBody = {
+                username: username,
+                email: email,
+                first_name: firstName,
+                last_name: lastName,
+                role: role
+            };
+
+            if (password) {
+                requestBody.password = password;
+            }
+
+            saveButton.disabled = true;
+            message.style.color = "#778198";
+            message.textContent = "Sedang menyimpan pengguna...";
+
+            try {
+
+                const response = await fetch(endpoint, {
+
+                    method: isEditing ? "PUT" : "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${accessToken}`
+                    },
+
+                    body: JSON.stringify(requestBody)
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        getErrorMessage(data, "Gagal menyimpan pengguna.")
+                    );
+                }
+
+                hideUserForm();
+
+                document.getElementById("userMessage").style.color =
+                    "#25845a";
+
+                document.getElementById("userMessage").textContent =
+                    isEditing
+                        ? "Data pengguna berhasil diperbarui."
+                        : "Pengguna berhasil ditambahkan.";
+
+                await loadUsers();
+
+            } catch (error) {
+
+                message.style.color = "#d65d55";
+                message.textContent = error.message;
+
+            } finally {
+
+                saveButton.disabled = false;
+
+            }
+
+        }
+
+    );
+
+
+    // MENAMPILKAN FORM EDIT USER
+    async function editUser(userId) {
+
+        const message = document.getElementById("userMessage");
+
+        message.style.color = "#778198";
+        message.textContent = "Mengambil data pengguna...";
+
+        try {
+
+            const response = await fetch(`${API_URL}/users`, {
+
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+
+            });
+
+            const users = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    getErrorMessage(users, "Gagal mengambil data pengguna.")
+                );
+            }
+
+            const user = users.find(item => item.id === userId);
+
+            if (!user) {
+                throw new Error("Pengguna tidak ditemukan.");
+            }
+
+            editingUserId = userId;
+
+            document.getElementById("userForm").reset();
+
+            document.getElementById("userFormTitle").textContent =
+                "Edit Pengguna";
+
+            document.getElementById("userUsername").value = user.username;
+            document.getElementById("userEmail").value = user.email || "";
+            document.getElementById("userFirstName").value = user.first_name || "";
+            document.getElementById("userLastName").value = user.last_name || "";
+            document.getElementById("userRoleSelect").value = user.role;
+
+            document.getElementById("userPassword").value = "";
+            document.getElementById("userPassword").required = false;
+
+            document.getElementById("userPasswordGroup")
+                .classList.add("hidden");
+
+            document.getElementById("passwordHint").textContent =
+                "Kosongkan password jika tidak ingin mengubahnya.";
+
+            document.getElementById("saveUserButton").textContent =
+                "Simpan Perubahan";
+
+            document.getElementById("userFormMessage").textContent = "";
+            message.textContent = "";
+
+            document.getElementById("userFormContainer")
+                .classList.remove("hidden");
+
+        } catch (error) {
+
+            message.style.color = "#d65d55";
+            message.textContent = error.message;
+
+        }
+
+    }
+
+
+    // MENAMPILKAN KONFIRMASI HAPUS USER
+    function showDeleteUserConfirmation(userId) {
+
+        pendingDeleteUserId = userId;
+
+        document.getElementById("deleteUserMessage").textContent = "";
+
+        document.getElementById("deleteUserConfirmContainer")
+            .classList.remove("hidden");
+
+    }
+
+
+    // MENYEMBUNYIKAN KONFIRMASI HAPUS USER
+    function hideDeleteUserConfirmation() {
+
+        document.getElementById("deleteUserConfirmContainer")
+            .classList.add("hidden");
+
+        document.getElementById("deleteUserMessage").textContent = "";
+
+        pendingDeleteUserId = null;
+
+    }
+
+
+    // MENGHAPUS USER
+    async function confirmDeleteUser() {
+
+        if (pendingDeleteUserId === null) {
+            return;
+        }
+
+        const message = document.getElementById("deleteUserMessage");
+        const deleteButton = document.getElementById("confirmDeleteUserButton");
+
+        deleteButton.disabled = true;
+
+        message.style.color = "#778198";
+        message.textContent = "Sedang menghapus pengguna...";
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/users/${pendingDeleteUserId}`,
+                {
+
+                    method: "DELETE",
+
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    getErrorMessage(data, "Gagal menghapus pengguna.")
+                );
+            }
+
+            hideDeleteUserConfirmation();
+
+            document.getElementById("userMessage").style.color =
+                "#25845a";
+
+            document.getElementById("userMessage").textContent =
+                "Pengguna berhasil dihapus.";
+
+            await loadUsers();
+
+        } catch (error) {
+
+            message.style.color = "#d65d55";
+            message.textContent = error.message;
+
+        } finally {
+
+            deleteButton.disabled = false;
+
+        }
+
+    }
+
+
+    // LOGOUT
+function logout() {
+
+    sessionStorage.removeItem("accessToken");
+
+    accessToken = null;
+    currentUser = null;
+
+    window.location.replace("/login/");
+
+}
+
+
+// MEMULIHKAN SESI LOGIN
+async function restoreSession() {
+
+    if (!accessToken) {
+        window.location.replace("/login/");
+        return;
+    }
+
+    try {
+
+        await loadProfile();
+
+    } catch (error) {
+
+        accessToken = null;
+        currentUser = null;
+
+        sessionStorage.removeItem("accessToken");
+
+        window.location.replace("/login/");
+
+    }
+
+}
+
+    // MENJALANKAN PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
+    restoreSession();
+
+</script>
+
+</body>
+</html>

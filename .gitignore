@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+env_django/
+**/env_django/
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Secret keys
+*.pem
+*.key
+
+# Local databases
+*.sqlite3
+*.db
+
+# Database storage
+postgres-data/
+
+# Uploaded files
+code/media/
+
+# Django generated files
+staticfiles/
+
+# Local private settings
+code/simplelms/local_settings.py
+docker-compose.yml
+
+code/csv_data/user-data.csv
+
+# Backup dan private media lokal
+code/backup_module_attachments/
+code/backup_payment_proofs_public/
+code/private_media/
+
+# Struktur aplikasi lama yang tidak digunakan
+code/simplelms/core/
+code/simplelms/manage.py

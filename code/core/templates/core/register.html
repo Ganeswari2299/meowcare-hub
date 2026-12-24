@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - MeowCare Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #071024;
+            --card: #192b44;
+            --accent: #e58a4b;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #e8edf5;
+            background:
+                radial-gradient(circle at top left, rgba(23, 97, 139, 0.25), transparent 45%),
+                linear-gradient(135deg, #071024 0%, #10203b 55%, #192b44 100%);
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 38px;
+            background: linear-gradient(145deg, #192b44, #10203b);
+            border: 1px solid rgba(229, 138, 75, 0.2);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo {
+            text-align: center;
+            color: var(--accent);
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e58a4b;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b8c7dc;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 26px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e8edf5;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            color: white;
+            background: rgba(7, 16, 36, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.25s ease;
+        }
+
+        input::placeholder {
+            color: #718198;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(229, 138, 75, 0.12);
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow:
+                0 5px 0 #102b4c,
+                0 9px 16px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .register-button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow:
+                0 8px 0 #102b4c,
+                0 13px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .register-button:active {
+            transform: translateY(4px);
+            box-shadow:
+                0 1px 0 #102b4c,
+                0 3px 7px rgba(0, 0, 0, 0.25);
+        }
+
+        .register-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            min-height: 20px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #ff7675;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer a:hover {
+            color: #f5b27f;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+
+        <div class="logo">MeowCare Hub</div>
+
+        <h1>Buat Akun</h1>
+
+        <p class="subtitle">
+            Bergabunglah bersama komunitas MeowCare Hub
+            dan mulai jelajahi berbagai panduan perawatan hewan.
+        </p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Minimal 5 karakter" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Masukkan email aktif" required>
+            </div>
+
+            <div class="form-group">
+                <label for="first_name">Nama Depan</label>
+                <input type="text" id="first_name" placeholder="Masukkan nama depan">
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Nama Belakang</label>
+                <input type="text" id="last_name" placeholder="Masukkan nama belakang">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Minimal 8 karakter" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Konfirmasi Password</label>
+                <input type="password" id="confirm_password" placeholder="Masukkan ulang password" required>
+            </div>
+
+            <button type="submit" class="register-button" id="registerButton">
+                Daftar Sekarang
+            </button>
+
+            <div class="message" id="message"></div>
+        </form>
+
+        <div class="footer">
+            Sudah punya akun?
+            <a href="/login/">Masuk di sini</a>
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = "/api/v1";
+
+        document.getElementById("registerForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const button = document.getElementById("registerButton");
+            const message = document.getElementById("message");
+
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const first_name = document.getElementById("first_name").value.trim();
+            const last_name = document.getElementById("last_name").value.trim();
+            const password = document.getElementById("password").value;
+            const confirm_password = document.getElementById("confirm_password").value;
+
+            message.style.color = "#ff7675";
+            message.textContent = "";
+
+            if (password !== confirm_password) {
+                message.textContent = "Konfirmasi password tidak sesuai.";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Memproses...";
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        email,
+                        first_name,
+                        last_name
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.detail || data.message || "Registrasi gagal. Periksa kembali data kamu."
+                    );
+                }
+
+                message.style.color = "#86efac";
+                message.textContent = "Akun berhasil dibuat! Mengalihkan ke halaman login...";
+
+                setTimeout(() => {
+                    window.location.href = "/login/";
+                }, 1800);
+
+            } catch (error) {
+                message.style.color = "#ff7675";
+                message.textContent = error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "Daftar Sekarang";
+            }
+        });
+    </script>
+</body>
+</html>

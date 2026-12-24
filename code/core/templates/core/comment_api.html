@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ruang Diskusi - MeowCare Hub</title>
+
+    <script>
+        if (!sessionStorage.getItem("accessToken")) {
+            window.location.replace("/login/");
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+<style>
+.navbar {
+    background: linear-gradient(110deg, #10203b, #192b44);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(139, 163, 190, 0.15);
+}
+/* NAVIGASI MENU */
+.menu-navigation {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(139, 163, 190, 0.18);
+}
+
+.menu-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    color: #cbd5e1;
+    background: rgba(30, 49, 76, 0.75);
+    border: 1px solid rgba(139, 163, 190, 0.12);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.menu-link:hover {
+    background: rgba(185, 103, 69, 0.18);
+    color: #f5a45d;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.3);
+}
+
+.menu-link.active {
+    background: linear-gradient(110deg, #17618b, #243B60);
+    color: white;
+    border-color: rgba(147, 197, 253, 0.15);
+    box-shadow: 0 7px 20px rgba(23, 37, 84, 0.2);
+}
+
+/* FONT UTAMA MEOWCARE HUB */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.1px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+}
+
+p, label, button, select, textarea, th, td {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.meow-detail-popup {
+    border: 1px solid rgba(125, 170, 205, 0.18) !important;
+    border-radius: 30px !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48) !important;
+    overflow: hidden !important;
+}
+
+.meow-detail-popup::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -130px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(238, 145, 83, 0.12);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+.meow-detail-popup .swal2-html-container {
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+.meow-detail-close {
+    color: #d8e5f2 !important;
+    font-size: 27px !important;
+}
+
+.meow-detail-confirm {
+    border: 1px solid rgba(139, 163, 190, 0.2) !important;
+    border-radius: 30px !important;
+    padding: 12px 34px !important;
+    color: white !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    background: linear-gradient(110deg, #17618b, #b96745) !important;
+    box-shadow: 0 4px 0 rgba(5, 20, 38, 0.65) !important;
+    transition: all 0.25s ease !important;
+}
+
+.meow-detail-confirm:hover {
+    transform: translateY(-3px) scale(1.03) !important;
+    filter: brightness(1.12) !important;
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, 0.65),
+        0 12px 22px rgba(0, 0, 0, 0.28) !important;
+}
+
+.meow-detail-confirm:active {
+    transform: translateY(1px) scale(0.98) !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* FORM KOMENTAR */
+.comment-form-card {
+    background: linear-gradient(
+        135deg,
+        rgba(16, 32, 59, 0.96),
+        rgba(25, 43, 68, 0.94) 65%,
+        rgba(91, 55, 48, 0.35)
+    );
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.comment-form-card select,
+.comment-form-card textarea {
+    background: rgba(7, 16, 36, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.comment-form-card select:focus,
+.comment-form-card textarea:focus {
+    outline: none;
+    border-color: #d98b5b;
+    box-shadow: 0 0 0 3px rgba(217, 139, 91, 0.12);
+}
+
+.comment-submit-btn {
+    background: linear-gradient(110deg, #17618b, #b96745);
+    color: white;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 0 rgba(5, 20, 38, 0.65);
+}
+
+.comment-submit-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, 0.65),
+        0 12px 22px rgba(0, 0, 0, 0.28);
+}
+
+.comment-submit-btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.comment-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    filter: none;
+}
+
+/* DAFTAR DISKUSI */
+.comment-list-card {
+    background: linear-gradient(
+        135deg,
+        rgba(16, 32, 59, 0.97),
+        rgba(25, 43, 68, 0.95) 70%,
+        rgba(91, 55, 48, 0.25)
+    );
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.comment-table thead tr {
+    background: rgba(7, 16, 36, 0.55);
+    color: #e8edf5;
+}
+
+.comment-table th {
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    font-size: 13px;
+}
+
+.comment-table tbody tr {
+    transition: background .25s ease;
+}
+
+.comment-table tbody tr:hover {
+    background: rgba(217, 139, 91, 0.07);
+}
+
+/* TOMBOL AKSI DISKUSI */
+.comment-action-edit,
+.comment-action-delete {
+    width: 82px;
+    padding: 9px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.comment-action-edit {
+    color: white;
+    background: linear-gradient(110deg, #17618b, #243B60);
+    border: none;
+    box-shadow: 0 4px 0 rgba(5, 20, 38, 0.65);
+}
+
+.comment-action-edit:hover {
+    background: rgba(217, 139, 91, 0.28);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        0 7px 0 rgba(120, 65, 35, 0.45),
+        0 12px 18px rgba(0, 0, 0, 0.25);
+}
+
+.comment-action-delete {
+    color: white;
+    background: linear-gradient(110deg, #a74343, #b96745);
+    border: none;
+    box-shadow: 0 4px 0 rgba(5, 20, 38, 0.65);
+}
+
+.comment-action-delete:hover {
+    background: rgba(220, 70, 70, 0.25);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        0 7px 0 rgba(120, 35, 35, 0.5),
+        0 12px 18px rgba(0, 0, 0, 0.25);
+}
+
+.comment-action-edit:active,
+.comment-action-delete:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.meow-edit-cancel {
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border-radius: 30px !important;
+    padding: 12px 28px !important;
+    color: #cbd5e1 !important;
+    font-weight: 700 !important;
+    background: rgba(148, 163, 184, 0.10) !important;
+    margin-right: 10px !important;
+    transition: all .25s ease !important;
+}
+
+.meow-delete-confirm {
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 12px 30px !important;
+    color: white !important;
+    font-weight: 800 !important;
+    background: linear-gradient(110deg, #a83e3e, #d66b52) !important;
+    box-shadow: 0 7px 20px rgba(190, 75, 65, 0.22) !important;
+    transition: transform .25s ease, filter .25s ease !important;
+}
+
+.meow-delete-confirm:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.meow-edit-cancel:hover {
+    background: rgba(148, 163, 184, 0.2) !important;
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   DASHBOARD DAN KOTAK SAMBUTAN
+======================================== */
+.dashboard {
+    width: 100%;
+    max-width: none;
+    margin: 40px auto;
+    box-sizing: border-box;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.brand span {
+    color: #e99a68;
+}
+
+.welcome {
+    background: linear-gradient(
+        135deg,
+        rgba(16, 32, 59, 0.97),
+        rgba(25, 43, 68, 0.95) 70%,
+        rgba(91, 55, 48, 0.25)
+    );
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.welcome h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: normal;
+    color: #ffffff;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.role {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    background: rgba(217,139,91,.15);
+    color: #f0ad7c;
+    border: 1px solid rgba(217,139,91,.2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.btn-logout {
+    background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(23, 97, 139, .3);
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.btn-logout:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.12);
+    box-shadow:
+        0 7px 0 rgba(5, 20, 38, .65),
+        0 12px 22px rgba(0, 0, 0, .28);
+}
+
+.btn-logout:active {
+    transform: translateY(1px) scale(.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+</style>
+
+</head>
+
+<body class="bg-[#071024] text-slate-100 min-h-screen">
+
+ <nav class="navbar">
+        <div class="brand">MeowCare <span>Hub</span></div>
+
+        <button
+            id="logoutButton"
+            class="btn-logout hidden"
+            onclick="logout()">
+            Logout
+        </button>
+    </nav>
+
+    <div class="w-[90%] max-w-[1200px] mx-auto">
+<!-- DASHBOARD -->
+<section id="dashboardSection" class="dashboard">
+
+    <!-- KOTAK SAMBUTAN -->
+    <div class="welcome">
+
+        <h2 id="welcomeName">Halo!</h2>
+
+        <p>
+            Selamat datang kembali di MeowCare Hub.
+        </p>
+
+        <span id="userRole" class="role"></span>
+
+    </div>
+
+    <!-- NAVIGASI MENU -->
+    <div class="menu-navigation">
+
+        <a href="/courses-api/" class="menu-link">
+            Kursus
+        </a>
+
+        <a href="/contents-api/" class="menu-link">
+            Modul Pembelajaran
+        </a>
+
+        <a href="/comment-api/" class="menu-link active">
+            Ruang Diskusi
+        </a>
+
+        <a href="/users-api/" class="menu-link" id="userManagementMenu">
+            Manajemen User
+        </a>
+
+    </div>
+
+    <!-- JUDUL HALAMAN -->
+    <div class="category-header">
+
+        <div>
+            <h2>Ruang Diskusi Pet Lovers</h2>
+
+            <p class="subtitle">
+                Tempat berbagi pertanyaan, pengalaman, dan informasi
+                seputar perawatan hewan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- FORM KOMENTAR -->
+    <section class="comment-form-card p-6 md:p-7 mb-8">
+
+        <h2 class="text-xl font-bold mb-2 text-white">
+            <span class="text-orange-400">✦</span>
+             Bagikan Ceritamu ✍️
+        </h2>
+
+        <p class="text-sm text-slate-400 mb-5">
+            Ceritakan pengalaman atau tanyakan sesuatu kepada komunitas Pet Lovers.
+        </p>
+
+        <form id="commentForm" class="space-y-4">
+
+            <div>
+                <label class="block text-sm font-medium text-slate-200 mb-2">
+                    Pilih Kursus
+                </label>
+
+                <select id="courseSelect"
+                        required
+                        class="w-full p-3 text-white text-sm">
+                    <option value="">Memuat kursus...</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-200 mb-2">
+                    Pilih Modul
+                </label>
+
+                <select id="moduleSelect"
+                        required
+                        disabled
+                        class="w-full p-3 text-white text-sm">
+                    <option value="">Pilih kursus terlebih dahulu</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-200 mb-2">
+                    Isi Komentar
+                </label>
+
+                <textarea id="commentInput"
+                          rows="4"
+                          required
+                          maxlength="3000"
+                          placeholder="Tuliskan pertanyaan atau pengalaman kamu..."
+                          class="w-full p-4 text-white text-sm leading-relaxed resize-y"
+                ></textarea>
+            </div>
+
+            <button type="submit"
+                    id="submitComment"
+                    class="comment-submit-btn">
+                Kirim Komentar
+            </button>
+
+            <p id="formMessage" class="text-sm"></p>
+
+        </form>
+    </section>
+
+    <!-- DAFTAR DISKUSI -->
+    <div class="p-6 md:p-7 border-b border-slate-700/50">
+
+    <div class="flex items-center gap-3 mb-2">
+        <span class="w-1 h-7 rounded-full bg-gradient-to-b from-blue-400 to-orange-400"></span>
+
+        <h2 class="text-xl font-extrabold text-white">
+            Ruang Cerita Komunitas
+        </h2>
+    </div>
+
+    <p class="text-sm text-slate-400 ml-4">
+        Berbagi pengalaman, pertanyaan, dan inspirasi bersama sesama Pet Lovers.
+    </p>
+
+</div>
+
+        <div class="overflow-x-auto">
+            <table class="comment-table w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-800/60 text-slate-300 text-sm">
+                        <th class="p-4">No</th>
+                        <th class="p-4">Pengguna</th>
+                        <th class="p-4">Kursus / Modul</th>
+                        <th class="p-4">Komentar</th>
+                        <th class="p-4" id="commentActionHeader">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="commentTableBody"
+                       class="divide-y divide-slate-800 text-sm">
+
+                    <tr>
+                        <td colspan="5"
+                            class="p-8 text-center text-slate-400">
+                            Memuat diskusi...
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script>
+const API_URL = "/api/v2";
+const accessToken = sessionStorage.getItem("accessToken");
+
+const courseSelect = document.getElementById("courseSelect");
+const moduleSelect = document.getElementById("moduleSelect");
+const commentInput = document.getElementById("commentInput");
+const commentForm = document.getElementById("commentForm");
+const commentTableBody = document.getElementById("commentTableBody");
+const formMessage = document.getElementById("formMessage");
+
+let currentUser = null;
+let comments = [];
+
+
+// HEADER OTORISASI
+function authHeaders(json = false) {
+    const headers = {
+        "Authorization": `Bearer ${accessToken}`
+    };
+
+    if (json) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+
+// LOGOUT
+function logout() {
+    sessionStorage.removeItem("accessToken");
+    window.location.replace("/login/");
+}
+
+
+// MENANGANI ERROR API
+async function getErrorMessage(response) {
+    try {
+        const data = await response.json();
+
+        if (data.detail) {
+            return typeof data.detail === "string"
+                ? data.detail
+                : JSON.stringify(data.detail);
+        }
+
+        return data.message || "Terjadi kesalahan.";
+    } catch {
+        return "Terjadi kesalahan pada server.";
+    }
+}
+
+
+// ESCAPE HTML
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+
+// MEMERIKSA PROFIL PENGGUNA
+async function loadCurrentUser() {
+    const response = await fetch(`${API_URL}/auth/me`, {
+        headers: authHeaders()
+    });
+
+    if (!response.ok) {
+        throw new Error("Sesi login tidak valid. Silakan login kembali.");
+    }
+
+    currentUser = await response.json();
+        document.getElementById("logoutButton").classList.remove("hidden");
+
+    // MENAMPILKAN NAMA PENGGUNA
+    document.getElementById("welcomeName").textContent =
+        `Halo, ${currentUser.first_name || currentUser.username}!`;
+
+    // MENENTUKAN ROLE PENGGUNA
+    let role = "Pet Owner";
+
+if (currentUser.is_superuser || currentUser.is_staff) {
+    role = "Admin";
+} else if (currentUser.is_mentor) {
+    role = "Mentor";
+} else if (currentUser.is_veterinarian) {
+    role = "Dokter Hewan";
+}
+
+    document.getElementById("userRole").textContent = role;
+}
+
+
+
+
+// MEMUAT DAFTAR KURSUS
+async function loadCourses() {
+    courseSelect.innerHTML =
+        '<option value="">-- Pilih Kursus --</option>';
+
+    let courses = [];
+
+    const isAdmin =
+        currentUser.is_staff || currentUser.is_superuser;
+
+    const isCourseManager =
+        currentUser.is_mentor || currentUser.is_veterinarian;
+
+    try {
+        if (isAdmin || isCourseManager) {
+            // Admin mengambil semua kursus
+            // Mentor dan Dokter Hewan hanya kursus miliknya
+            const url = isAdmin
+                ? `${API_URL}/courses-auth`
+                : `${API_URL}/courses-auth?only_mine=true`;
+
+            const response = await fetch(url, {
+                headers: authHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error(await getErrorMessage(response));
+            }
+
+            const result = await response.json();
+            courses = result.items || result;
+
+        } else {
+            // Pet Owner hanya mengambil kursus yang sudah lunas
+            const response = await fetch(`${API_URL}/enrollments`, {
+                headers: authHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error(await getErrorMessage(response));
+            }
+
+            const result = await response.json();
+            const enrollments = result.items || result;
+
+            courses = [
+                ...new Map(
+                    enrollments
+                        .filter(item => item.status === "paid")
+                        .map(item => [
+                            item.course_id,
+                            {
+                                id: item.course_id,
+                                name: item.course_name
+                            }
+                        ])
+                ).values()
+            ];
+        }
+
+        courses.forEach(course => {
+            const option = document.createElement("option");
+            option.value = course.id;
+            option.textContent = course.name;
+            courseSelect.appendChild(option);
+        });
+
+        if (courses.length === 0) {
+            courseSelect.innerHTML = isCourseManager
+                ? '<option value="">Belum ada kursus yang dikelola</option>'
+                : '<option value="">Belum ada kursus yang tersedia</option>';
+        }
+
+    } catch (error) {
+        courseSelect.innerHTML =
+            `<option value="">${escapeHTML(error.message)}</option>`;
+    }
+}
+
+
+// MEMUAT MODUL BERDASARKAN KURSUS
+async function loadModules(courseId) {
+
+    moduleSelect.disabled = true;
+
+    moduleSelect.innerHTML =
+        '<option value="">Memuat modul...</option>';
+
+    if (!courseId) {
+        moduleSelect.innerHTML =
+            '<option value="">Pilih kursus terlebih dahulu</option>';
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/courses/${courseId}/contents`,
+            {
+                headers: authHeaders()
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(await getErrorMessage(response));
+        }
+
+        const result = await response.json();
+        const modules = result.items || result;
+
+        moduleSelect.innerHTML =
+            '<option value="">-- Pilih Modul --</option>';
+
+        modules.forEach(module => {
+            const option = document.createElement("option");
+            option.value = module.id;
+            option.textContent = module.name;
+            moduleSelect.appendChild(option);
+        });
+
+        if (modules.length === 0) {
+            moduleSelect.innerHTML =
+                '<option value="">Belum ada modul pada kursus ini</option>';
+        } else {
+            moduleSelect.disabled = false;
+        }
+
+    } catch (error) {
+        moduleSelect.innerHTML =
+            `<option value="">${escapeHTML(error.message)}</option>`;
+    }
+}
+
+
+// EVENT PILIH KURSUS
+courseSelect.addEventListener("change", function() {
+    loadModules(this.value);
+});
+
+
+// MEMBUAT KOMENTAR
+commentForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const contentId = Number(moduleSelect.value);
+    const comment = commentInput.value.trim();
+
+    if (!contentId || !comment) {
+        formMessage.textContent =
+            "Pilih modul dan isi komentar terlebih dahulu.";
+        formMessage.className = "text-sm text-red-400";
+        return;
+    }
+
+    const submitButton = document.getElementById("submitComment");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Mengirim...";
+
+    try {
+        const response = await fetch(`${API_URL}/comments`, {
+            method: "POST",
+            headers: authHeaders(true),
+            body: JSON.stringify({
+                content_id: contentId,
+                comment: comment
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(await getErrorMessage(response));
+        }
+
+        commentInput.value = "";
+
+        formMessage.textContent = "Komentar berhasil dikirim!";
+        formMessage.className = "text-sm text-green-400";
+
+        await loadComments();
+
+    } catch (error) {
+        formMessage.textContent = error.message;
+        formMessage.className = "text-sm text-red-400";
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Kirim Komentar";
+    }
+});
+
+
+// MEMUAT DAFTAR KOMENTAR
+async function loadComments() {
+    try {
+        const response = await fetch(`${API_URL}/comments`, {
+            headers: authHeaders()
+        });
+
+        if (!response.ok) {
+            throw new Error(await getErrorMessage(response));
+        }
+
+        const result = await response.json();
+        comments = result.items || result;
+
+        renderComments();
+
+    } catch (error) {
+        commentTableBody.innerHTML = `
+            <tr>
+                <td colspan="5"
+                    class="p-8 text-center text-red-400">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+
+// MENAMPILKAN KOMENTAR
+function renderComments() {
+
+    if (!comments.length) {
+        commentTableBody.innerHTML = `
+            <tr>
+                <td colspan="${canSeeActionColumn ? 5 : 4}"
+                    class="p-8 text-center text-slate-400">
+                    Belum ada diskusi atau komentar.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    const isAdmin =
+        currentUser.is_staff || currentUser.is_superuser;
+
+    const canSeeActionColumn =
+        isAdmin || currentUser.is_veterinarian;
+
+    document.getElementById("commentActionHeader").style.display =
+        canSeeActionColumn ? "" : "none";
+
+    commentTableBody.innerHTML = comments.map((item, index) => {
+
+        const isOwner = item.user_id === currentUser.id;
+        const canManage = isOwner || isAdmin;
+
+        return `
+            <tr class="hover:bg-slate-800/60 transition border-b border-slate-800">
+
+                <td class="p-4 text-slate-400 text-center align-middle">
+                    ${index + 1}
+                </td>
+
+                <td class="p-4 font-semibold text-white align-middle">
+                    ${escapeHTML(item.username)}
+                </td>
+
+                <td class="p-4 text-slate-300 align-middle">
+                    <div class="font-medium">
+                        ${escapeHTML(item.course_name)}
+                    </div>
+                    <div class="text-xs text-cyan-400 mt-1">
+                        ${escapeHTML(item.content_name)}
+                    </div>
+                </td>
+
+                <td class="p-4 text-slate-200 align-middle">
+                    <button
+                        type="button"
+                        onclick="showCommentDetail(${item.id})"
+                        class="w-full text-left text-sm leading-relaxed hover:text-cyan-300 transition cursor-pointer"
+                        title="Klik untuk melihat detail komentar">
+
+                        <span class="block max-w-md line-clamp-2 break-words">
+                            ${escapeHTML(item.comment)}
+                        </span>
+
+                        <span class="text-xs text-cyan-400 mt-2 inline-block">
+                            Lihat detail
+                        </span>
+                    </button>
+                </td>
+
+                <td class="p-4 text-center align-middle">
+                    ${
+    canSeeActionColumn
+    ? `
+        <td class="p-4 text-center align-middle">
+            ${
+                canManage
+                ? `
+                    <div class="flex flex-col items-center gap-2">
+                        <button
+                            onclick="editComment(${item.id})"
+                            class="comment-action-edit">
+                            Edit
+                        </button>
+
+                        <button
+                            onclick="deleteComment(${item.id})"
+                            class="comment-action-delete">
+                            Hapus
+                        </button>
+                    </div>
+                `
+                : `
+                    <span class="text-xs text-slate-500">-</span>
+                `
+            }
+        </td>
+    `
+    : ""
+}
+            </tr>
+        `;
+    }).join("");
+}
+
+
+// DETAIL KOMENTAR
+
+
+function showCommentDetail(commentId) {
+
+    const item = comments.find(
+        comment => comment.id === commentId
+    );
+
+    if (!item) return;
+
+    const tanggal = item.created_at
+        ? new Date(item.created_at).toLocaleString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        })
+        : "Tidak tersedia";
+
+    const initial = escapeHTML(
+        (item.username || "?").charAt(0).toUpperCase()
+    );
+
+    Swal.fire({
+        title: "",
+        html: `
+            <div style="position:relative; text-align:left;">
+
+                <!-- HEADER -->
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:16px;
+                    margin-bottom:30px;
+                ">
+
+                    <div style="
+                        width:58px;
+                        height:58px;
+                        flex-shrink:0;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        border-radius:50%;
+                        color:white;
+                        font-size:23px;
+                        font-weight:700;
+                        background:linear-gradient(135deg,#17618b,#e58a4b);
+                        box-shadow:0 8px 25px rgba(229,138,75,.18);
+                    ">
+                        ${initial}
+                    </div>
+
+                    <div style="flex:1; min-width:0;">
+                        <div style="
+                            color:#f2a36b;
+                            font-size:10px;
+                            letter-spacing:3px;
+                            font-weight:700;
+                            margin-bottom:6px;
+                        ">
+                            MEOWCARE COMMUNITY
+                        </div>
+
+                        <div style="
+                            color:#ffffff;
+                            font-size:21px;
+                            font-weight:700;
+                            overflow-wrap:anywhere;
+                        ">
+                            ${escapeHTML(item.username)}
+                        </div>
+
+                        <div style="
+                            color:#9eb2ca;
+                            font-size:12px;
+                            margin-top:3px;
+                        ">
+                            Berbagi cerita bersama Pet Lovers
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COURSE INFORMATION -->
+                <div style="
+                    padding:15px 0;
+                    border-top:1px solid rgba(148,163,184,.15);
+                    border-bottom:1px solid rgba(148,163,184,.15);
+                    margin-bottom:25px;
+                ">
+
+                    <div style="
+                        color:#e9a06b;
+                        font-size:10px;
+                        letter-spacing:2px;
+                        margin-bottom:7px;
+                    ">
+                        KURSUS PEMBELAJARAN
+                    </div>
+
+                    <div style="
+                        color:#f1f5f9;
+                        font-size:14px;
+                        font-weight:600;
+                        margin-bottom:13px;
+                    ">
+                        ${escapeHTML(item.course_name)}
+                    </div>
+
+                    <div style="
+                        color:#e9a06b;
+                        font-size:10px;
+                        letter-spacing:2px;
+                        margin-bottom:7px;
+                    ">
+                        MODUL DISKUSI
+                    </div>
+
+                    <div style="
+                        color:#b9cbe0;
+                        font-size:13px;
+                    ">
+                        ${escapeHTML(item.content_name)}
+                    </div>
+
+                </div>
+
+                
+<!-- COMMENT -->
+<div style="
+    margin-bottom:27px;
+    text-align:left;
+">
+
+    <div style="
+        color:#f2a36b;
+        font-size:10px;
+        letter-spacing:3px;
+        font-weight:700;
+        margin-bottom:16px;
+    ">
+        CERITA MEREKA
+    </div>
+
+    <div style="
+        position:relative;
+        padding:8px 8px 8px 20px;
+        border-left:2px solid #d98b5b;
+        text-align:left;
+    ">
+
+        <span style="
+            position:absolute;
+            top:-17px;
+            left:18px;
+            color:rgba(239,157,105,.65);
+            font-family:Georgia,serif;
+            font-size:38px;
+            line-height:1;
+        ">
+            “
+        </span>
+
+        <p style="
+            display:block;
+            width:100%;
+            margin:12px 0 0 0;
+            padding:0;
+            color:#f1f5f9;
+            font-size:15px;
+            font-weight:400;
+            line-height:1.9;
+            letter-spacing:.1px;
+            text-align:left;
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+            word-break:normal;
+        ">
+            ${escapeHTML(item.comment)}
+        </p>
+
+    </div>
+
+</div>
+
+                <!-- DATE -->
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:9px;
+                    color:#91a6bf;
+                    font-size:11px;
+                    padding-top:15px;
+                    border-top:1px solid rgba(148,163,184,.12);
+                ">
+                    <span style="color:#e99a62;">◷</span>
+                    <span>${escapeHTML(tanggal)}</span>
+                </div>
+
+            </div>
+        `,
+
+        width: "min(92vw, 580px)",
+        padding: "35px",
+        background: "linear-gradient(145deg, #0b1730 0%, #102b4c 52%, #49313b 100%)",
+        color: "#f8fafc",
+
+        showCloseButton: true,
+        showConfirmButton: true,
+        confirmButtonText: "Tutup",
+        confirmButtonColor: "#17618b",
+
+        buttonsStyling: false,
+
+        customClass: {
+            popup: "meow-detail-popup",
+            closeButton: "meow-detail-close",
+            confirmButton: "meow-detail-confirm"
+        },
+
+        backdrop: "rgba(2, 8, 23, 0.82)",
+        showClass: {
+            popup: "swal2-show"
+        }
+    });
+}
+
+// EDIT KOMENTAR
+
+async function editComment(commentId) {
+
+    const item = comments.find(comment => comment.id === commentId);
+
+    if (!item) return;
+
+    
+const result = await Swal.fire({
+    title: "",
+    html: `
+        <div style="text-align:left; padding:5px 4px;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+                <div style="
+                    width:50px;
+                    height:50px;
+                    border-radius:16px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:23px;
+                    color:white;
+                    background:linear-gradient(135deg,#17618b,#b96745);
+                    box-shadow:0 8px 22px rgba(185,103,69,.2);
+                ">✎</div>
+
+                <div>
+                    <div style="color:#f2a36b;font-size:10px;letter-spacing:3px;font-weight:800;">
+                        RUANG DISKUSI
+                    </div>
+                    <div style="color:#ffffff;font-size:21px;font-weight:800;margin-top:3px;">
+                        Edit Ceritamu
+                    </div>
+                </div>
+            </div>
+
+            <p style="color:#aabbd0;font-size:13px;margin-bottom:12px;">
+                Perbarui cerita atau pengalaman yang ingin kamu bagikan.
+            </p>
+        </div>
+    `,
+    input: "textarea",
+    inputValue: item.comment,
+    inputPlaceholder: "Tulis cerita kamu di sini...",
+    inputAttributes: {
+        maxlength: 2000,
+        style: `
+            min-height:150px;
+            padding:16px;
+            border-radius:14px;
+            background:#0b1730;
+            border:1px solid rgba(148,163,184,.25);
+            color:#ffffff;
+            font-family:Nunito,sans-serif;
+            font-size:14px;
+            line-height:1.7;
+            resize:vertical;
+        `
+    },
+    showCancelButton: true,
+    confirmButtonText: "Simpan Perubahan",
+    cancelButtonText: "Batal",
+    buttonsStyling: false,
+    customClass: {
+        popup: "meow-detail-popup",
+        htmlContainer: "swal-edit-content",
+        input: "swal-edit-input",
+        confirmButton: "meow-detail-confirm",
+        cancelButton: "meow-edit-cancel"
+    },
+    background: "linear-gradient(145deg,#101b35,#1b304e 75%,#49352f)",
+    color: "#ffffff",
+    reverseButtons: true,
+    focusConfirm: false,
+    inputValidator: (value) => {
+        if (!value || !value.trim()) {
+            return "Cerita tidak boleh kosong!";
+        }
+    }
+});
+
+    if (!result.isConfirmed) return;
+
+    try {
+        const response = await fetch(
+            `/api/v2/comments/${commentId}`,
+            {
+                method: "PUT",
+                headers: authHeaders(),
+                body: JSON.stringify({
+                    content_id: item.content_id,
+                    comment: result.value.trim()
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(await getErrorMessage(response));
+        }
+
+        await loadComments();
+
+        Swal.fire({
+            icon: "success",
+            title: "Berhasil!",
+            text: "Komentar berhasil diperbarui.",
+            confirmButtonColor: "#f59e0b",
+            background: "#172554",
+            color: "#ffffff"
+        });
+
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Gagal!",
+            text: error.message,
+            confirmButtonColor: "#f59e0b",
+            background: "#172554",
+            color: "#ffffff"
+        });
+    }
+}
+
+// HAPUS KOMENTAR
+
+async function deleteComment(commentId) {
+
+    
+const result = await Swal.fire({
+    title: "",
+    html: `
+        <div style="text-align:center;padding:8px 5px 2px;">
+            <div style="
+                width:76px;
+                height:76px;
+                margin:0 auto 22px;
+                border-radius:24px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:34px;
+                color:#ffb2a5;
+                background:linear-gradient(145deg,rgba(190,75,65,.25),rgba(185,103,69,.12));
+                border:1px solid rgba(239,120,100,.25);
+                box-shadow:0 10px 30px rgba(190,75,65,.12);
+            ">!</div>
+
+            <div style="
+                color:#f2a36b;
+                font-size:10px;
+                letter-spacing:3px;
+                font-weight:800;
+                margin-bottom:9px;
+            ">KONFIRMASI TINDAKAN</div>
+
+            <div style="
+                color:#ffffff;
+                font-size:22px;
+                font-weight:800;
+                margin-bottom:12px;
+            ">Hapus Cerita Ini?</div>
+
+            <p style="
+                color:#aabbd0;
+                font-size:13px;
+                line-height:1.8;
+                max-width:290px;
+                margin:auto;
+            ">
+                Cerita yang kamu hapus tidak dapat dikembalikan.
+                Pastikan kamu ingin melanjutkan tindakan ini.
+            </p>
+        </div>
+    `,
+    showCancelButton: true,
+    confirmButtonText: "Ya, Hapus",
+    cancelButtonText: "Batalkan",
+    buttonsStyling: false,
+    customClass: {
+        popup: "meow-detail-popup",
+        confirmButton: "meow-delete-confirm",
+        cancelButton: "meow-edit-cancel"
+    },
+    background: "linear-gradient(145deg,#101b35,#1b304e 75%,#49352f)",
+    color: "#ffffff",
+    reverseButtons: true,
+    focusCancel: true
+});
+
+    if (!result.isConfirmed) return;
+
+    try {
+        const response = await fetch(
+            `/api/v2/comments/${commentId}`,
+            {
+                method: "DELETE",
+                headers: authHeaders()
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(await getErrorMessage(response));
+        }
+
+        await loadComments();
+
+        Swal.fire({
+            icon: "success",
+            title: "Berhasil!",
+            text: "Komentar berhasil dihapus.",
+            confirmButtonColor: "#f59e0b",
+            background: "#172554",
+            color: "#ffffff"
+        });
+
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Gagal!",
+            text: error.message,
+            confirmButtonColor: "#f59e0b",
+            background: "#172554",
+            color: "#ffffff"
+        });
+    }
+}
+
+
+// INISIALISASI HALAMAN
+async function initializePage() {
+
+    try {
+        await loadCurrentUser();
+        await loadCourses();
+        await loadComments();
+
+    } catch (error) {
+
+    await Swal.fire({
+        icon: "error",
+        title: "Terjadi Kesalahan!",
+        text: error.message,
+        confirmButtonText: "Kembali ke Login",
+        confirmButtonColor: "#f59e0b",
+        background: "#172554",
+        color: "#ffffff"
+    });
+
+    logout();
+}
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>

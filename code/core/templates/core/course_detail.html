@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ course.name }} - MeowCare Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#071024] text-slate-100 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Tombol Navigasi Kembali -->
+        <div class="flex justify-between items-center mb-6">
+            <a href="{% url 'all_courses' %}" class="text-sky-400 hover:underline text-sm flex items-center gap-1">
+                &larr; Kembali ke Daftar Kategori
+            </a>
+            <a href="/" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm transition">
+                Kembali ke Beranda
+            </a>
+        </div>
+
+        <!-- Kartu Detail Layanan -->
+        <div class="bg-[#0b1220] rounded-xl p-6 shadow-xl border border-slate-800 mb-8">
+            <h1 class="text-3xl font-bold text-white mb-3">🐾 {{ course.name }}</h1>
+            
+            <div class="flex flex-wrap gap-6 text-sm text-slate-300 mb-6 bg-slate-800/40 p-4 rounded-lg border border-slate-800">
+                <div>
+                    <span class="text-slate-400 block text-xs">Biaya Layanan</span>
+                    <span class="text-emerald-400 font-bold text-base">Rp {{ course.price }}</span>
+                </div>
+                <div class="mt-6">
+                    <a href="#" onclick="alert('Fitur transaksi untuk layanan {{ course.name }} berhasil diproses! Silakan lanjutkan pembayaran.')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-medium transition shadow-lg inline-block">
+                        💳 Pesan & Bayar Layanan Ini
+                    </a>
+                </div>
+                <div>
+                    <span class="text-slate-400 block text-xs">Penanggung Jawab / Teacher</span>
+                    <span class="text-sky-300 font-semibold text-base">{{ course.teacher }}</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Deskripsi Lengkap</h3>
+                <p class="text-slate-300 leading-relaxed">{{ course.description }}</p>
+            </div>
+        </div>
+
+        <!-- Daftar Modul / Tips yang Terkait dengan Kategori Ini -->
+        <div class="bg-[#0b1220] rounded-xl p-6 shadow-xl border border-slate-800">
+            <h2 class="text-xl font-bold text-white mb-4">📚 Modul & Panduan Terkait Kategori Ini</h2>
+            <div class="space-y-3">
+                {% for content in contents %}
+                <div class="p-4 bg-slate-800/40 rounded-lg border border-slate-800 flex justify-between items-center hover:bg-slate-800/70 transition">
+                    <div>
+                        <h4 class="font-semibold text-white text-base">{{ content.name }}</h4>
+                        <p class="text-xs text-slate-400 mt-1">{{ content.description|truncatechars:100 }}</p>
+                    </div>
+                    {% if content.video_url %}
+                    <a href="{{ content.video_url }}" target="_blank" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs transition font-medium shrink-0">
+                        Tonton Video
+                    </a>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p class="text-slate-500 italic text-sm py-4 text-center">Belum ada modul atau tips khusus untuk kursus ini.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

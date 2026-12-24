@@ -1,0 +1,37 @@
+from django.urls import path
+from core import views
+
+
+urlpatterns = [
+    path('', views.home_view, name='home'),
+    path('login/', views.login_view, name='login'),
+    path('register/', views.register_view, name='register'),
+    path('core/', views.core, name='core'),
+    path("insert-user/", views.insert_user, name="insert_user"),
+    path("insert-course/", views.insert_course, name="insert_course"),
+    path("users/", views.user_list, name="user_list"),
+    path("users/json/", views.user_json, name="user_json"),
+    path("users/<int:pk>/", views.user_detail, name="user_detail"),
+    path("search-user/", views.search_user, name="search_user"),
+    path("update-user/<int:pk>/", views.update_user, name="update_user"),
+    path("delete-user/<int:pk>/", views.delete_user, name="delete_user"),
+    path("delete-courses/", views.delete_all_courses, name="delete_all_courses"),
+    path("delete-users-except/<int:pk>/", views.delete_users_except, name="delete_users_except"),
+    path("all-courses/", views.course_list_view, name="all_courses"),
+    path("user-courses/", views.userCourses, name="user_courses"),
+    path("courses-stat/", views.courseStat, name="courses_stat"),
+    path("courses-member-stat/", views.courseMemberStat, name="courses_member_stat"),
+    path("stat/users/", views.userStat, name="user-stat"),
+    path("page/statistik/", views.statistik_page, name="statistik_page"),
+    path("page/statistik-api/", views.statistik_from_api_page, name="statistik_from_api_page"),
+    path("page/statistik-user/", views.statistik_user_page, name="statistik_user_page"),
+    path('page/home-stats/', views.home_stats_api, name='home_stats_api'),
+    path("all-contents/", views.course_content_list_view, name="course_content_list_view"),
+    path("all-comments/", views.comment_list_view, name="comment_list_view"),
+    path("comment-api/", views.comment_api_view, name="comment_api_view"),
+    path("all-users/", views.user_list_view, name="user_list_view"),
+    path('course/<int:course_id>/', views.course_detail_view, name='course_detail'),
+    path("courses-api/", views.courses_api_view, name="courses_api"),
+    path("contents-api/", views.contents_api_view, name="contents_api"),
+    path("users-api/", views.users_api_view, name="users_api"),
+]

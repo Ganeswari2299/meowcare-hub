@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ruang Diskusi - MeowCare Hub</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+<style>
+/* FONT UTAMA MEOWCARE HUB */
+body {
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 0.1px;
+}
+
+h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+header h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: #e58a4b;
+        }
+
+p, label, button, select, textarea, th, td {
+    font-family: 'Nunito', sans-serif;
+}
+.meow-detail-popup {
+    border: 1px solid rgba(125, 170, 205, 0.18) !important;
+    border-radius: 30px !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.48) !important;
+    overflow: hidden !important;
+}
+
+.meow-detail-popup::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -130px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(238, 145, 83, 0.12);
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+.meow-detail-popup .swal2-html-container {
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+.meow-detail-close {
+    color: #d8e5f2 !important;
+    font-size: 27px !important;
+}
+
+.meow-detail-confirm {
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 12px 34px !important;
+    color: white !important;
+    font-weight: 600 !important;
+    background: linear-gradient(110deg, #17618b, #b96745) !important;
+    box-shadow: 0 7px 20px rgba(185, 103, 69, 0.2) !important;
+    transition: transform .25s ease, filter .25s ease !important;
+}
+
+.meow-detail-confirm:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* DAFTAR DISKUSI */
+.comment-list-card {
+    background: linear-gradient(
+        135deg,
+        rgba(16, 32, 59, 0.97),
+        rgba(25, 43, 68, 0.95) 70%,
+        rgba(91, 55, 48, 0.25)
+    );
+    border: 1px solid rgba(139, 163, 190, 0.18);
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.comment-table thead tr {
+    background: rgba(7, 16, 36, 0.55);
+    color: #e8edf5;
+}
+
+.comment-table th {
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    font-size: 13px;
+}
+
+.comment-table tbody tr {
+    transition: background .25s ease;
+}
+
+.comment-table tbody tr:hover {
+    background: rgba(217, 139, 91, 0.07);
+}
+
+.back-dashboard {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 11px 20px;
+    background: linear-gradient(110deg, #17618b 0%, #243B60 55%, #b96745 100%);
+    border-radius: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.25s ease;
+}
+
+.back-dashboard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
+    filter: brightness(1.1);
+}
+
+.back-dashboard:active {
+    transform: translateY(0);
+}
+
+</style>
+
+</head>
+
+<body class="bg-[#071024] text-slate-100 min-h-screen p-4 md:p-8">
+
+<div class="max-w-6xl mx-auto">
+
+    
+<!-- HEADER -->
+<header class="mb-8">
+
+    <!-- JUDUL -->
+    <div class="flex-1 min-w-0">
+        <h1>💬 Ruang Diskusi Pet Lovers</h1>
+
+        <p class="text-sm text-slate-400 mt-2">
+            Tempat berbagi pertanyaan, pengalaman, dan informasi
+            seputar perawatan hewan.
+        </p>
+
+        <!-- TOMBOL NAVIGASI -->
+        <div class="mt-4">
+            <a href="/" class="back-dashboard">
+                Kembali ke Dashboard
+            </a>
+        </div>
+    </div>
+
+</header>
+
+    <!-- DAFTAR DISKUSI -->
+    <section class="comment-list-card overflow-hidden"></section>
+    <div class="p-6 md:p-7 border-b border-slate-700/50">
+
+    <div class="flex items-center gap-3 mb-2">
+        <span class="w-1 h-7 rounded-full bg-gradient-to-b from-blue-400 to-orange-400"></span>
+
+        <h2 class="text-xl font-extrabold text-white">
+            Ruang Cerita Komunitas
+        </h2>
+    </div>
+
+    <p class="text-sm text-slate-400 ml-4">
+        Berbagi pengalaman, pertanyaan, dan inspirasi bersama sesama Pet Lovers.
+    </p>
+
+</div>
+
+        <div class="overflow-x-auto">
+            <table class="comment-table w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-800/60 text-slate-300 text-sm">
+                        <th class="p-4">No</th>
+                        <th class="p-4">Pengguna</th>
+                        <th class="p-4">Kursus / Modul</th>
+                        <th class="p-4">Komentar</th>
+                    </tr>
+                </thead>
+
+                <tbody id="commentTableBody"
+                       class="divide-y divide-slate-800 text-sm">
+
+                    <tr>
+                        <td colspan="4"
+                            class="p-8 text-center text-slate-400">
+                            Memuat diskusi...
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+const API_URL = "/api/v2";
+let comments = [];
+
+// ESCAPE HTML
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+
+// MEMUAT DAFTAR KOMENTAR
+async function loadComments() {
+    try {
+        const response = await fetch(`${API_URL}/comments`);
+
+        if (!response.ok) {
+            throw new Error("Gagal memuat daftar komentar.");
+        }
+
+        const result = await response.json();
+        comments = result.items || result;
+
+        renderComments();
+
+    } catch (error) {
+        commentTableBody.innerHTML = `
+            <tr>
+                <td colspan="4"
+                    class="p-8 text-center text-red-400">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+// MENAMPILKAN KOMENTAR
+function renderComments() {
+
+    if (!comments.length) {
+        commentTableBody.innerHTML = `
+            <tr>
+                <td colspan="4"
+                    class="p-8 text-center text-slate-400">
+                    Belum ada diskusi atau komentar.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    commentTableBody.innerHTML = comments.map((item, index) => {
+
+        return `
+            <tr class="hover:bg-slate-800/60 transition border-b border-slate-800">
+
+                <td class="p-4 text-slate-400 text-center align-middle">
+                    ${index + 1}
+                </td>
+
+                <td class="p-4 font-semibold text-white align-middle">
+                    ${escapeHTML(item.username)}
+                </td>
+
+                <td class="p-4 text-slate-300 align-middle">
+                    <div class="font-medium">
+                        ${escapeHTML(item.course_name)}
+                    </div>
+                    <div class="text-xs text-cyan-400 mt-1">
+                        ${escapeHTML(item.content_name)}
+                    </div>
+                </td>
+
+                <td class="p-4 text-slate-200 align-middle">
+                    <button
+                        type="button"
+                        onclick="showCommentDetail(${item.id})"
+                        class="w-full text-left text-sm leading-relaxed hover:text-cyan-300 transition cursor-pointer"
+                        title="Klik untuk melihat detail komentar">
+
+                        <span class="block max-w-md line-clamp-2 break-words">
+                            ${escapeHTML(item.comment)}
+                        </span>
+
+                        <span class="text-xs text-cyan-400 mt-2 inline-block">
+                            Lihat detail
+                        </span>
+                    </button>
+                </td>
+
+            </tr>
+        `;
+    }).join("");
+}
+
+// DETAIL KOMENTAR
+function showCommentDetail(commentId) {
+
+    const item = comments.find(
+        comment => comment.id === commentId
+    );
+
+    if (!item) return;
+
+    const tanggal = item.created_at
+        ? new Date(item.created_at).toLocaleString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        })
+        : "Tidak tersedia";
+
+    const initial = escapeHTML(
+        (item.username || "?").charAt(0).toUpperCase()
+    );
+
+    Swal.fire({
+        title: "",
+        html: `
+            <div style="position:relative; text-align:left;">
+
+                <!-- HEADER -->
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:16px;
+                    margin-bottom:30px;
+                ">
+
+                    <div style="
+                        width:58px;
+                        height:58px;
+                        flex-shrink:0;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        border-radius:50%;
+                        color:white;
+                        font-size:23px;
+                        font-weight:700;
+                        background:linear-gradient(135deg,#17618b,#e58a4b);
+                        box-shadow:0 8px 25px rgba(229,138,75,.18);
+                    ">
+                        ${initial}
+                    </div>
+
+                    <div style="flex:1; min-width:0;">
+                        <div style="
+                            color:#f2a36b;
+                            font-size:10px;
+                            letter-spacing:3px;
+                            font-weight:700;
+                            margin-bottom:6px;
+                        ">
+                            MEOWCARE COMMUNITY
+                        </div>
+
+                        <div style="
+                            color:#ffffff;
+                            font-size:21px;
+                            font-weight:700;
+                            overflow-wrap:anywhere;
+                        ">
+                            ${escapeHTML(item.username)}
+                        </div>
+
+                        <div style="
+                            color:#9eb2ca;
+                            font-size:12px;
+                            margin-top:3px;
+                        ">
+                            Berbagi cerita bersama Pet Lovers
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COURSE INFORMATION -->
+                <div style="
+                    padding:15px 0;
+                    border-top:1px solid rgba(148,163,184,.15);
+                    border-bottom:1px solid rgba(148,163,184,.15);
+                    margin-bottom:25px;
+                ">
+
+                    <div style="
+                        color:#e9a06b;
+                        font-size:10px;
+                        letter-spacing:2px;
+                        margin-bottom:7px;
+                    ">
+                        KURSUS PEMBELAJARAN
+                    </div>
+
+                    <div style="
+                        color:#f1f5f9;
+                        font-size:14px;
+                        font-weight:600;
+                        margin-bottom:13px;
+                    ">
+                        ${escapeHTML(item.course_name)}
+                    </div>
+
+                    <div style="
+                        color:#e9a06b;
+                        font-size:10px;
+                        letter-spacing:2px;
+                        margin-bottom:7px;
+                    ">
+                        MODUL DISKUSI
+                    </div>
+
+                    <div style="
+                        color:#b9cbe0;
+                        font-size:13px;
+                    ">
+                        ${escapeHTML(item.content_name)}
+                    </div>
+
+                </div>
+
+                
+<!-- COMMENT -->
+<div style="
+    margin-bottom:27px;
+    text-align:left;
+">
+
+    <div style="
+        color:#f2a36b;
+        font-size:10px;
+        letter-spacing:3px;
+        font-weight:700;
+        margin-bottom:16px;
+    ">
+        CERITA MEREKA
+    </div>
+
+    <div style="
+        position:relative;
+        padding:8px 8px 8px 20px;
+        border-left:2px solid #d98b5b;
+        text-align:left;
+    ">
+
+        <span style="
+            position:absolute;
+            top:-17px;
+            left:18px;
+            color:rgba(239,157,105,.65);
+            font-family:Georgia,serif;
+            font-size:38px;
+            line-height:1;
+        ">
+            “
+        </span>
+
+        <p style="
+            display:block;
+            width:100%;
+            margin:12px 0 0 0;
+            padding:0;
+            color:#f1f5f9;
+            font-size:15px;
+            font-weight:400;
+            line-height:1.9;
+            letter-spacing:.1px;
+            text-align:left;
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+            word-break:normal;
+        ">
+            ${escapeHTML(item.comment)}
+        </p>
+
+    </div>
+
+</div>
+
+                <!-- DATE -->
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    gap:9px;
+                    color:#91a6bf;
+                    font-size:11px;
+                    padding-top:15px;
+                    border-top:1px solid rgba(148,163,184,.12);
+                ">
+                    <span style="color:#e99a62;">◷</span>
+                    <span>${escapeHTML(tanggal)}</span>
+                </div>
+
+            </div>
+        `,
+
+        width: "min(92vw, 580px)",
+        padding: "35px",
+        background: "linear-gradient(145deg, #0b1730 0%, #102b4c 52%, #49313b 100%)",
+        color: "#f8fafc",
+
+        showCloseButton: true,
+        showConfirmButton: true,
+        confirmButtonText: "Tutup",
+        confirmButtonColor: "#17618b",
+
+        buttonsStyling: false,
+
+        customClass: {
+            popup: "meow-detail-popup",
+            closeButton: "meow-detail-close",
+            confirmButton: "meow-detail-confirm"
+        },
+
+        backdrop: "rgba(2, 8, 23, 0.82)",
+        showClass: {
+            popup: "swal2-show"
+        }
+    });
+}
+
+// INISIALISASI HALAMAN PUBLIK
+loadComments();
+</script>
+
+</body>
+</html>
