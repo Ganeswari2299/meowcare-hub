@@ -148,7 +148,7 @@ def userStat(request):
 
     # Pet Owner saja (bukan Admin dan bukan Veterinarian)
     pet_owners = community_members.exclude(
-        groups__name='Veterinarian'
+        groups__name__in=['Veterinarian', 'Mentor']
     ).distinct()
 
     # Pendaftaran kursus lunas milik Pet Owner
