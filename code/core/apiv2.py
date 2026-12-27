@@ -144,7 +144,27 @@ def is_veterinarian(user):
     try:
         real_user = User.objects.get(id=user_id)
         return real_user.groups.filter(
-            name__in=["Veterinarian", "Mentor"]
+            name="Veterinarian"
+        ).exists()
+    except User.DoesNotExist:
+        return False
+
+
+def is_mentor(user):
+    if not getattr(user, "is_authenticated", False):
+        return False
+
+    user_id = getattr(user, "id", None)
+
+    if not user_id:
+        return False
+
+    from django.contrib.auth.models import User
+
+    try:
+        real_user = User.objects.get(id=user_id)
+        return real_user.groups.filter(
+            name="Mentor"
         ).exists()
     except User.DoesNotExist:
         return False
