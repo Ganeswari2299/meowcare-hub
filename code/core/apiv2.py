@@ -174,7 +174,7 @@ def can_manage_course(user, course):
         return True
 
     return (
-        is_veterinarian(user)
+        (is_veterinarian(user) or is_mentor(user))
         and course.teacher_id == user.id
     )
 
@@ -703,8 +703,8 @@ def list_care_categories_auth(
     qs = Course.objects.select_related("teacher").all()
 
     if only_mine and not is_admin(user):
-        if not is_veterinarian(user):
-            raise HttpError(403, "Fitur ini khusus Dokter Hewan.")
+        if not (is_veterinarian(user) or is_mentor(user)):
+            raise HttpError(403, "Fitur ini khusus Mentor dan Dokter Hewan.")
 
         qs = qs.filter(teacher=user)
 
@@ -992,7 +992,7 @@ def list_care_modules(request, course_id: int):
         pass
 
     # Dokter Hewan dan Mentor hanya dapat membaca kursus yang dikelola
-    elif is_veterinarian(user):
+    elif is_veterinarian(user) or is_mentor(user):
         if not can_manage_course(user, category):
             raise HttpError(
                 403,
@@ -1046,7 +1046,7 @@ def get_care_module_detail(request, content_id: int):
         pass
 
     # Dokter Hewan dan Mentor hanya dapat membaca modul kursus yang dikelola
-    elif is_veterinarian(user):
+    elif is_veterinarian(user) or is_mentor(user):
         if not can_manage_course(user, category):
             raise HttpError(
                 403,
@@ -1092,7 +1092,7 @@ def download_care_module_attachment(request, content_id: int):
     if is_admin(user):
         pass
 
-    elif is_veterinarian(user):
+    elif is_veterinarian(user) or is_mentor(user):
         if not can_manage_course(user, category):
             raise HttpError(
                 403,
