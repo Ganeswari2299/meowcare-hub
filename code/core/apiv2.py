@@ -31,8 +31,8 @@ apiv2 = NinjaAPI(
     version="2.0.0",
     urls_namespace="api_v2",
     throttle=[
-        AnonRateThrottle("60/m"),
-        AuthRateThrottle("300/m"),
+        AnonRateThrottle("10/m"),
+        AuthRateThrottle("20/m"),
     ],
 )
 

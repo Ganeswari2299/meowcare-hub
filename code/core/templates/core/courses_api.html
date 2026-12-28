@@ -7,7 +7,7 @@
     <title>MeowCare Hub</title>
 
     <style>
-        
+
 /* ========================================
    FONT UTAMA MEOWCARE HUB
 ======================================== */
@@ -1089,9 +1089,6 @@ textarea {
             </div>
 
 
-            <div id="courseMessage" class="message"></div>
-
-
             <!-- MODAL FORM KATEGORI -->
             <div id="courseFormContainer" class="modal-overlay hidden">
 
@@ -1337,6 +1334,47 @@ textarea {
 
 </div>
 
+<!-- KONTROL PENCARIAN, SORTING, DAN PAGINATION -->
+<div id="courseControls"
+     style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:20px 0;">
+
+    <input
+        type="text"
+        id="courseSearch"
+        placeholder="Cari nama atau deskripsi kursus..."
+        oninput="handleCourseSearch()"
+        style="flex:1; min-width:200px; padding:11px 14px; border-radius:8px;">
+
+    <select
+        id="courseSort"
+        onchange="handleCourseSort()"
+        style="padding:11px 14px; border-radius:8px;">
+
+        <option value="id">Urutkan: ID terkecil</option>
+        <option value="-id">Urutkan: ID terbesar</option>
+        <option value="name">Nama A-Z</option>
+        <option value="-name">Nama Z-A</option>
+        <option value="price">Harga terendah</option>
+        <option value="-price">Harga tertinggi</option>
+        <option value="created_at">Terlama</option>
+        <option value="-created_at">Terbaru</option>
+
+    </select>
+
+    <select
+        id="courseLimit"
+        onchange="handleCourseLimit()"
+        style="padding:11px 14px; border-radius:8px;">
+
+        <option value="5">5 data / halaman</option>
+        <option value="10">10 data / halaman</option>
+        <option value="20">20 data / halaman</option>
+        <option value="50">50 data / halaman</option>
+
+    </select>
+
+</div>
+
             <!-- TABEL KATEGORI -->
             <div class="table-container">
 
@@ -1365,6 +1403,28 @@ textarea {
                 </table>
 
             </div>
+
+            <!-- NAVIGASI PAGINATION -->
+<div id="coursePagination"
+     style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin:15px 0 25px;">
+
+    <span id="coursePageInfo" style="font-size:13px;">
+        Halaman 1
+    </span>
+
+    <div style="display:flex; gap:8px;">
+        <button type="button" id="coursePrevButton"
+                onclick="changeCoursePage(-1)" disabled>
+            Sebelumnya
+        </button>
+
+        <button type="button" id="courseNextButton"
+                onclick="changeCoursePage(1)" disabled>
+            Berikutnya
+        </button>
+    </div>
+</div>
+<div id="courseMessage" class="message"></div>
 
             <!-- TABEL MANAJEMEN PENDAFTARAN -->
 <div id="manageEnrollmentSection" class="hidden">
@@ -1456,6 +1516,17 @@ textarea {
         let pendingDeleteCourseId = null;
         let pendingEnrollCourseId = null;
 
+        // PENGATURAN PAGINATION DAN SORTING KURSUS
+        let courseCurrentPage = 1;
+        let coursePerPage = 5;
+        let courseTotalPages = 1;
+        let courseTotalItems = 0;
+        let courseSortOrder = "id";
+        let courseSearchKeyword = "";
+
+        // PENGATURAN COUNTDOWN THROTTLING
+        let courseRetryInterval = null;
+        let courseRetryUntil = 0;
 
         // Elemen HTML
         const dashboardSection = document.getElementById("dashboardSection");
@@ -1587,26 +1658,26 @@ if (!canManage) {
 
 
         // MEMUAT DAFTAR KATEGORI PEMBELAJARAN
-async function loadLearningCategories() {
+        async function loadLearningCategories() {
 
-    const categorySelect = document.getElementById("courseCategory");
+            const categorySelect = document.getElementById("courseCategory");
 
-    try {
+            try {
 
-        const response = await fetch(`${API_URL}/learning-categories`, {
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${accessToken}`
+                const response = await fetch(`${API_URL}/learning-categories`, {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`
+                    }
+            });
+
+            const categories = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    getErrorMessage(categories, "Gagal memuat kategori pembelajaran.")
+                );
             }
-        });
-
-        const categories = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                getErrorMessage(categories, "Gagal memuat kategori pembelajaran.")
-            );
-        }
 
         categorySelect.innerHTML =
             '<option value="">Pilih Kategori Pembelajaran</option>';
@@ -1774,7 +1845,7 @@ async function loadMentors() {
         }
 
 
-        
+
 // MENAMPILKAN MODAL KONFIRMASI ENROLL
 async function enrollCourse(courseId) {
 
@@ -2390,149 +2461,341 @@ async function confirmDeleteEnrollment() {
     }
 }
 
-        // MEMUAT DAFTAR KATEGORI
-        async function loadCourses() {
+// COUNTDOWN THROTTLING HTTP 429
+function startCourseRetryCountdown(seconds) {
+    clearInterval(courseRetryInterval);
 
-            const tbody = document.getElementById("courseTableBody");
-            const message = document.getElementById("courseMessage");
+    courseRetryUntil = Date.now() + (seconds * 1000);
+
+    const message = document.getElementById("courseMessage");
+
+    function updateCountdown() {
+        const remaining = Math.max(
+            0,
+            Math.ceil((courseRetryUntil - Date.now()) / 1000)
+        );
+
+        const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+        const secondsLeft = String(remaining % 60).padStart(2, "0");
+
+        if (remaining > 0) {
+            message.style.color = "#d65d55";
+            message.textContent =
+                `Terlalu banyak permintaan. Coba kembali dalam ${minutes}:${secondsLeft}.`;
+        } else {
+            clearInterval(courseRetryInterval);
+            courseRetryInterval = null;
+
+            message.style.color = "#2e9d68";
+            message.innerHTML = `
+                Waktu tunggu selesai.
+                <button type="button" onclick="loadCourses()">
+                    Coba Kembali
+                </button>
+            `;
+        }
+    }
+
+    updateCountdown();
+    courseRetryInterval = setInterval(updateCountdown, 1000);
+}
+
+// MEMUAT DAFTAR KURSUS DENGAN PAGINATION, SORTING, DAN FILTER
+async function loadCourses() {
+
+    const tbody = document.getElementById("courseTableBody");
+    const message = document.getElementById("courseMessage");
+
+    const prevButton = document.getElementById("coursePrevButton");
+    const nextButton = document.getElementById("courseNextButton");
+    const pageInfo = document.getElementById("coursePageInfo");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" style="padding:15px;">
+                Memuat data kursus...
+            </td>
+        </tr>
+    `;
+
+    message.textContent = "";
+
+    try {
+
+        const skip = (courseCurrentPage - 1) * coursePerPage;
+
+        const params = new URLSearchParams({
+            skip: skip,
+            limit: coursePerPage,
+            sort: courseSortOrder,
+            search: courseSearchKeyword
+        });
+
+        const response = await fetch(
+    `${API_URL}/courses-auth?${params.toString()}`,
+    {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${accessToken}`
+        }
+    }
+);
+
+// CEK HTTP 429 SEBELUM MEMBACA JSON
+if (response.status === 429) {
+    const retryAfter = response.headers.get("Retry-After");
+
+    let waitSeconds = 60;
+
+    if (retryAfter) {
+        if (/^\d+$/.test(retryAfter.trim())) {
+            waitSeconds = Number(retryAfter);
+        } else {
+            const retryDate = new Date(retryAfter).getTime();
+
+            if (!Number.isNaN(retryDate)) {
+                waitSeconds = Math.max(
+                    1,
+                    Math.ceil((retryDate - Date.now()) / 1000)
+                );
+            }
+        }
+    }
+
+    startCourseRetryCountdown(waitSeconds);
+
+    const throttleError = new Error("Permintaan dibatasi sementara.");
+    throttleError.status = 429;
+    throw throttleError;
+}
+
+const data = await response.json();
+
+        // PENANGANAN THROTTLING HTTP 429
+if (response.status === 429) {
+    const retryAfter = response.headers.get("Retry-After");
+
+    let waitSeconds = 60;
+
+    if (retryAfter) {
+        if (/^\d+$/.test(retryAfter.trim())) {
+            waitSeconds = Number(retryAfter);
+        } else {
+            const retryDate = new Date(retryAfter).getTime();
+
+            if (!Number.isNaN(retryDate)) {
+                waitSeconds = Math.max(
+                    1,
+                    Math.ceil((retryDate - Date.now()) / 1000)
+                );
+            }
+        }
+    }
+
+    startCourseRetryCountdown(waitSeconds);
+
+    const throttleError = new Error("Permintaan dibatasi sementara.");
+    throttleError.status = 429;
+    throw throttleError;
+}
+
+if (!response.ok) {
+    throw new Error(
+        getErrorMessage(data, "Gagal mengambil data kursus.")
+    );
+}
+
+const courses = Array.isArray(data)
+    ? data
+    : (data.items || []);
+
+courseTotalItems = Array.isArray(data)
+    ? courses.length
+    : (data.total || 0);
+
+courseTotalPages = Math.max(
+    1,
+    Math.ceil(courseTotalItems / coursePerPage)
+);
+
+        // INFORMASI HALAMAN
+        const startItem = courseTotalItems === 0
+            ? 0
+            : skip + 1;
+
+        const endItem = Math.min(
+            skip + courses.length,
+            courseTotalItems
+        );
+
+        pageInfo.textContent =
+            `Menampilkan ${startItem}-${endItem} dari ${courseTotalItems} kursus | Halaman ${courseCurrentPage} dari ${courseTotalPages}`;
+
+        prevButton.disabled = courseCurrentPage <= 1;
+        nextButton.disabled = courseCurrentPage >= courseTotalPages;
+
+        if (courses.length === 0) {
 
             tbody.innerHTML = `
                 <tr>
                     <td colspan="6" style="padding:15px;">
-                        Memuat data kategori...
+                        ${courseSearchKeyword
+                            ? "Kursus tidak ditemukan."
+                            : "Belum ada kursus."}
                     </td>
                 </tr>
             `;
 
-            message.textContent = "";
-
-            try {
-
-                const response = await fetch(`${API_URL}/courses?limit=50`, {
-
-                    method: "GET"
-
-                });
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        getErrorMessage(data, "Gagal mengambil data kategori.")
-                    );
-                }
-
-                const courses = Array.isArray(data)
-                    ? data
-                    : (data.items || []);
-
-
-                if (courses.length === 0) {
-
-                    tbody.innerHTML = `
-                        <tr>
-                            <td colspan="6" style="padding:15px;">
-                                Belum ada kursus.
-                            </td>
-                        </tr>
-                    `;
-
-                    return;
-
-                }
-
-
-                tbody.innerHTML = courses.map(course => {
-
-                    const teacherName =
-                        course.teacher?.username || "-";
-
-                    const isAdmin =
-    currentUser.is_staff ||
-    currentUser.is_superuser;
-
-const isCourseManager =
-    currentUser.is_veterinarian ||
-    currentUser.is_mentor;
-
-console.log("DEBUG AKSES KURSUS:", {
-    userId: currentUser.id,
-    isMentor: currentUser.is_mentor,
-    teacher: course.teacher
-});
-
-const isOwner =
-    Number(course.teacher?.id) === Number(currentUser.id);
-
-const canManage =
-    isAdmin || (isCourseManager && isOwner);
-
-const actionButtons = canManage
-    ? `
-        <div class="action-buttons">
-            <button
-                class="btn-edit"
-                onclick="editCourse(${Number(course.id)})">
-                Edit
-            </button>
-
-            <button
-                class="btn-delete"
-                onclick="deleteCourse(${Number(course.id)})">
-                Hapus
-            </button>
-        </div>
-    `
-    : (isCourseManager
-        ? "-"
-        : `
-            <button
-                class="btn-edit"
-                onclick="enrollCourse(${Number(course.id)})">
-                Enroll
-            </button>
-        `);
-
-                    return `
-                        <tr>
-
-                            <td>${escapeHTML(course.id)}</td>
-
-                            <td>${escapeHTML(course.name)}</td>
-
-                            <td>${escapeHTML(course.description || "-")}</td>
-
-                            <td style="white-space: nowrap; min-width: 150px;">
-                               Rp&nbsp;${Number(course.price || 0).toLocaleString("id-ID")}
-                            </td>
-
-                            <td>${escapeHTML(teacherName)}</td>
-
-                            <td>${actionButtons}</td>
-
-                        </tr>
-                    `;
-
-                }).join("");
-
-
-            } catch (error) {
-
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" style="padding:15px; color:#d65d55;">
-                            ${escapeHTML(error.message)}
-                        </td>
-                    </tr>
-                `;
-
-                message.style.color = "#d65d55";
-                message.textContent = "Data kategori gagal dimuat.";
-
-            }
-
+            return;
         }
 
+        tbody.innerHTML = courses.map(course => {
+
+            const teacherName =
+                course.teacher?.username || "-";
+
+            const isAdmin =
+                currentUser.is_staff ||
+                currentUser.is_superuser;
+
+            const isCourseManager =
+                currentUser.is_veterinarian ||
+                currentUser.is_mentor;
+
+            const isOwner =
+                Number(course.teacher?.id) === Number(currentUser.id);
+
+            const canManage =
+                isAdmin || (isCourseManager && isOwner);
+
+            const actionButtons = canManage
+                ? `
+                    <div class="action-buttons">
+                        <button
+                            class="btn-edit"
+                            onclick="editCourse(${Number(course.id)})">
+                            Edit
+                        </button>
+
+                        <button
+                            class="btn-delete"
+                            onclick="deleteCourse(${Number(course.id)})">
+                            Hapus
+                        </button>
+                    </div>
+                `
+                : (isCourseManager
+                    ? "-"
+                    : `
+                        <button
+                            class="btn-edit"
+                            onclick="enrollCourse(${Number(course.id)})">
+                            Enroll
+                        </button>
+                    `);
+
+            return `
+                <tr>
+                    <td>${escapeHTML(course.id)}</td>
+
+                    <td>${escapeHTML(course.name)}</td>
+
+                    <td>${escapeHTML(course.description || "-")}</td>
+
+                    <td style="white-space: nowrap; min-width: 150px;">
+                        Rp&nbsp;${Number(course.price || 0).toLocaleString("id-ID")}
+                    </td>
+
+                    <td>${escapeHTML(teacherName)}</td>
+
+                    <td>${actionButtons}</td>
+                </tr>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" style="padding:15px; color:#d65d55;">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        if (error.status !== 429) {
+            message.style.color = "#d65d55";
+            message.textContent = error.message;
+        }
+
+        pageInfo.textContent = "Data kursus gagal dimuat.";
+
+        prevButton.disabled = true;
+        nextButton.disabled = true;
+
+    }
+}
+
+
+// MENGUBAH HALAMAN
+function changeCoursePage(direction) {
+
+    const nextPage = courseCurrentPage + direction;
+
+    if (nextPage < 1 || nextPage > courseTotalPages) {
+        return;
+    }
+
+    courseCurrentPage = nextPage;
+    loadCourses();
+}
+
+
+// MENGUBAH SORTING
+function handleCourseSort() {
+
+    courseSortOrder =
+        document.getElementById("courseSort").value;
+
+    courseCurrentPage = 1;
+
+    loadCourses();
+}
+
+
+// MENGUBAH JUMLAH DATA PER HALAMAN
+function handleCourseLimit() {
+
+    coursePerPage = Number(
+        document.getElementById("courseLimit").value
+    );
+
+    courseCurrentPage = 1;
+
+    loadCourses();
+}
+
+
+// PENCARIAN KURSUS
+let courseSearchTimeout = null;
+
+function handleCourseSearch() {
+
+    clearTimeout(courseSearchTimeout);
+
+    courseSearchTimeout = setTimeout(() => {
+
+        courseSearchKeyword =
+            document.getElementById("courseSearch").value.trim();
+
+        courseCurrentPage = 1;
+
+        loadCourses();
+
+    }, 400);
+
+}
 
         // TAMBAH DAN EDIT KATEGORI
         document.getElementById("courseForm")
@@ -2555,10 +2818,10 @@ const actionButtons = canManage
                 const teacherId = document.getElementById("courseTeacher").value;
 
                 if (
-                    !name || 
-                    !description || 
+                    !name ||
+                    !description ||
                     !categoryId ||
-                    price < 0 || 
+                    price < 0 ||
                     !Number.isFinite(price)
                 ) {
 
@@ -2643,7 +2906,7 @@ const actionButtons = canManage
             });
 
 
-        
+
 // MENAMPILKAN POPUP KONFIRMASI HAPUS
 function deleteCourse(courseId) {
 
