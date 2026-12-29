@@ -183,7 +183,7 @@ def require_admin_or_vet(user):
     if not is_admin(user) and not is_veterinarian(user):
         raise HttpError(
             403,
-            "Hanya Admin, Mentor, dan Dokter Hewan yang dapat melakukan tindakan ini."
+            "Hanya Admin dan Dokter Hewan yang dapat melakukan tindakan ini."
         )
 
 
@@ -653,9 +653,17 @@ def delete_comment(request, comment_id: int):
     tags=["Kursus"]
 )
 def list_course_mentors(request):
-
     user = get_user(request)
-    require_admin_or_vet(user)
+
+    if not (
+        is_admin(user)
+        or is_veterinarian(user)
+        or is_mentor(user)
+    ):
+        raise HttpError(
+            403,
+            "Hanya Admin, Mentor, dan Dokter Hewan yang dapat melakukan tindakan ini."
+        )
 
     mentors = User.objects.filter(
         groups__name__in=["Mentor", "Veterinarian"]
