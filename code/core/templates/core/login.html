@@ -287,6 +287,43 @@ input:focus {
         const passwordInput = document.getElementById("password");
         const togglePassword = document.getElementById("togglePassword");
 
+        let loginCountdownInterval = null;
+
+function startLoginCountdown(seconds) {
+    let remaining = Math.max(1, Number(seconds));
+
+    if (loginCountdownInterval) {
+        clearInterval(loginCountdownInterval);
+    }
+
+    loginButton.disabled = true;
+
+    function updateCountdown() {
+        loginMessage.style.color = "#ff7675";
+        loginMessage.textContent =
+            `Terlalu banyak percobaan login. Coba lagi dalam ${remaining} detik.`;
+
+        loginButton.textContent = `Tunggu ${remaining}s`;
+
+        if (remaining <= 0) {
+            clearInterval(loginCountdownInterval);
+            loginCountdownInterval = null;
+
+            loginButton.disabled = false;
+            loginButton.textContent = "Login";
+            loginMessage.textContent =
+                "Waktu tunggu selesai. Silakan coba login kembali.";
+
+            return;
+        }
+
+        remaining--;
+    }
+
+    updateCountdown();
+    loginCountdownInterval = setInterval(updateCountdown, 1000);
+}
+
         // Tampilkan atau sembunyikan password
         togglePassword.addEventListener("click", function() {
 
@@ -332,6 +369,15 @@ input:focus {
                 });
 
                 const data = await response.json();
+
+                if (response.status === 429) {
+                    const retryAfter = Number(
+                        response.headers.get("Retry-After") || 60
+                    );
+
+                    startLoginCountdown(retryAfter);
+                    return;
+                }
 
                 if (!response.ok) {
                     throw new Error(

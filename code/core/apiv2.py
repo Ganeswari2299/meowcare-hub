@@ -1,26 +1,43 @@
+import time
+import hashlib
 
 from typing import List, Optional, Any
 from datetime import datetime
-from django.utils import timezone
 
+from django.utils import timezone
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
-from django.http import FileResponse
+from django.http import FileResponse, JsonResponse
+from django.core.cache import cache
+from django.contrib.auth import authenticate
+from django.contrib.auth.signals import user_logged_in
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
-from ninja import NinjaAPI, Schema, FilterSchema, Field, Query, Form, File
+from ninja import NinjaAPI, Router, Schema, FilterSchema, Field, Query, Form, File
 from ninja.files import UploadedFile
-from ninja.errors import HttpError
+from ninja.errors import HttpError, AuthenticationError
 from ninja.throttling import AnonRateThrottle, AuthRateThrottle
 from ninja.pagination import paginate, PaginationBase
 
-from ninja_simple_jwt.auth.views.api import mobile_auth_router
 from ninja_simple_jwt.auth.ninja_auth import HttpJwtAuth
+from ninja_simple_jwt.auth.views.schemas import (
+    MobileSignInResponse,
+    MobileTokenRefreshRequest,
+    MobileTokenRefreshResponse,
+    SignInRequest,
+)
+from ninja_simple_jwt.jwt.token_operations import (
+    get_refresh_token_for_user,
+    get_access_token_for_user,
+    get_access_token_from_refresh_token,
+)
+from ninja_simple_jwt.utils import make_authentication_params
+
+from jwt.exceptions import PyJWTError
 
 from .models import CareCategory, Course, CourseContent, Enrollment, Comment, CourseMember
 from django.contrib.auth.models import User, Group
-
 
 # ==========================================
 # 1. KONFIGURASI API V2
@@ -36,10 +53,135 @@ apiv2 = NinjaAPI(
     ],
 )
 
-# Router autentikasi JWT
-apiv2.add_router("/auth/", mobile_auth_router)
+
+# ==========================================
+# LOGIN THROTTLING
+# Maksimal 5 kali gagal, blokir 60 detik
+# ==========================================
+
+login_auth_router = Router()
+
+
+def get_login_cache_keys(request, username):
+    ip_address = request.META.get("REMOTE_ADDR", "unknown")
+    identity = f"{username.strip().lower()}:{ip_address}"
+
+    identity_hash = hashlib.sha256(
+        identity.encode("utf-8")
+    ).hexdigest()
+
+    return (
+        f"login_failed_{identity_hash}",
+        f"login_locked_{identity_hash}",
+    )
+
+
+@login_auth_router.post(
+    "/sign-in",
+    response=MobileSignInResponse,
+    url_name="mobile_signin",
+)
+def mobile_sign_in(request, payload: SignInRequest):
+    payload_data = payload.dict()
+    username = payload_data.get("username", "")
+
+    failed_key, locked_key = get_login_cache_keys(
+        request, username
+    )
+
+    locked_until = cache.get(locked_key)
+
+    if locked_until:
+        remaining = max(1, int(locked_until - time.time()))
+
+        return JsonResponse(
+            {
+                "detail": (
+                    "Terlalu banyak percobaan login gagal. "
+                    f"Coba lagi dalam {remaining} detik."
+                )
+            },
+            status=429,
+            headers={"Retry-After": str(remaining)},
+        )
+
+    user = authenticate(
+        request,
+        **make_authentication_params(payload_data)
+    )
+
+    if user is None:
+        attempts = cache.get(failed_key, 0) + 1
+
+        cache.set(failed_key, attempts, timeout=60)
+
+        if attempts >= 5:
+            locked_until = time.time() + 60
+
+            cache.set(
+                locked_key,
+                locked_until,
+                timeout=60,
+            )
+
+            return JsonResponse(
+                {
+                    "detail": (
+                        "Terlalu banyak percobaan login gagal. "
+                        "Login diblokir selama 60 detik."
+                    )
+                },
+                status=429,
+                headers={"Retry-After": "60"},
+            )
+
+        raise AuthenticationError()
+
+    cache.delete(failed_key)
+    cache.delete(locked_key)
+
+    user_logged_in.send(
+        sender=user.__class__,
+        request=request,
+        user=user,
+    )
+
+    refresh_token, _ = get_refresh_token_for_user(user)
+    access_token, _ = get_access_token_for_user(user)
+
+    return {
+        "refresh": refresh_token,
+        "access": access_token,
+    }
+
+
+@login_auth_router.post(
+    "/token-refresh",
+    response=MobileTokenRefreshResponse,
+    url_name="mobile_token_refresh",
+)
+def mobile_token_refresh(request, payload: MobileTokenRefreshRequest):
+    payload_data = payload.dict()
+
+    try:
+        access_token, _ = get_access_token_from_refresh_token(
+            payload_data["refresh"]
+        )
+    except PyJWTError:
+        raise AuthenticationError()
+
+    return {"access": access_token}
+
+
+apiv2.add_router("/auth/", login_auth_router)
+
+
+# ==========================================
+# AUTHENTIKASI API
+# ==========================================
 
 apiAuth = HttpJwtAuth()
+
 
 class UserProfileOut(Schema):
     id: int
@@ -59,19 +201,23 @@ class UserProfileOut(Schema):
     def resolve_is_mentor(obj):
         return obj.groups.filter(name="Mentor").exists()
 
+
 class UserSelfUpdateIn(Schema):
     username: Optional[str] = None
     email: Optional[str] = None
     first_name: Optional[str] = None
     last_name: Optional[str] = None
 
+
 class PasswordChangeIn(Schema):
     old_password: str
     new_password: str
 
+
 class CommentIn(Schema):
     content_id: int
     comment: str
+
 
 class CommentOut(Schema):
     id: int
