@@ -89,6 +89,13 @@ def mobile_sign_in(request, payload: SignInRequest):
         request, username
     )
 
+    print(
+        "LOGIN DEBUG:",
+        "username=", username,
+        "REMOTE_ADDR=", request.META.get("REMOTE_ADDR"),
+        "X_FORWARDED_FOR=", request.META.get("HTTP_X_FORWARDED_FOR"),
+    )
+
     locked_until = cache.get(locked_key)
 
     if locked_until:
