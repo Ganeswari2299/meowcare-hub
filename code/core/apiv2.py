@@ -63,12 +63,15 @@ login_auth_router = Router()
 
 
 def get_login_cache_keys(request, username):
-    ip_address = request.META.get("REMOTE_ADDR", "unknown")
-    identity = f"{username.strip().lower()}:{ip_address}"
+    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR", "")
 
-    identity_hash = hashlib.sha256(
-        identity.encode("utf-8")
-    ).hexdigest()
+    if forwarded_for:
+        ip_address = forwarded_for.split(",")[0].strip()
+    else:
+        ip_address = request.META.get("REMOTE_ADDR", "unknown")
+
+    identity = f"{username.strip().lower()}:{ip_address}"
+    identity_hash = hashlib.sha256(identity.encode("utf-8")).hexdigest()
 
     return (
         f"login_failed_{identity_hash}",
